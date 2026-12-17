@@ -95,7 +95,7 @@
       try {
         fog = VANTA.FOG({
           el:host, THREE:window.THREE, mouseControls:true, touchControls:true,
-          gyroControls:false, minHeight:200, minWidth:200, speed:.78,
+          gyroControls:false, minHeight:200, minWidth:200, speed:1.2,
           blurFactor:.59, ...quality(), ...palette()
         })
         const canvas = host.querySelector('canvas')
