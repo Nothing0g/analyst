@@ -86,7 +86,7 @@ for(const detail of root.querySelectorAll('details')){
   small.style.top=Math.max(146,Math.min(innerHeight-146,box.top+box.height/2))+'px'
   small.classList.add('seen')
  }
- summary.addEventListener('mouseenter',peek)
+ summary.addEventListener('mouseenter',()=>{if(!document.documentElement.classList.contains('animated'))peek()})
  summary.addEventListener('focus',()=>{if(summary.matches(':focus-visible'))peek()})
  summary.addEventListener('mouseleave',hide);summary.addEventListener('blur',hide)
  summary.addEventListener('click',e=>{

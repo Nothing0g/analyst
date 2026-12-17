@@ -144,21 +144,76 @@
    on(document,'visibilitychange',hide)
    on($('dialog'),'beforetoggle',hide)
   }
-  const cursor=document.createElement('div')
-  cursor.className='work-preview picture'
-  cursor.setAttribute('aria-hidden','true')
-  document.body.append(cursor)
+  const previews=new Set()
   if(desktop){
-   const x=gsap.quickTo(cursor,'x',{duration:.36,ease:'power3'}),y=gsap.quickTo(cursor,'y',{duration:.36,ease:'power3'})
-   all('.entry').forEach((link,i)=>{
-    on(link,'pointerenter',e=>{
-     cursor.innerHTML='<div class="art a'+i+'"></div>'
-     gsap.set(cursor,{x:e.clientX,y:e.clientY})
-     gsap.to(cursor,{autoAlpha:1,scale:1,rotate:4,duration:.32,overwrite:true})
-    })
-    on(link,'pointermove',e=>{x(Math.min(innerWidth-270,e.clientX+28));y(Math.min(innerHeight-175,e.clientY-70))})
-    on(link,'pointerleave',()=>gsap.to(cursor,{autoAlpha:0,scale:.7,rotate:-5,duration:.24,overwrite:true}))
-   })
+   // Move the outer layer independently so fades never interrupt tracking.
+   let active
+   function dismiss(){
+    if(!active)return
+    const {shell,face,side}=active
+    active=null
+    gsap.to(face,{autoAlpha:0,scale:.88,rotation:-side*3,y:7,duration:.21,ease:'power2.in',overwrite:'auto',
+     onComplete:()=>{shell.remove();previews.delete(shell)}})
+   }
+   function follow(link,art){
+    function enter(e){
+     if(link.matches('summary')&&!link.nextElementSibling?.matches('.cert-large'))return
+     if(e.pointerType==='touch'||link.closest('details[open]')||$('dialog[open]'))return
+     // Full-size grid art already responds to the pointer in place.
+     if(link.matches('.tile')&&!link.closest('.list-view'))return
+     dismiss()
+     const shell=document.createElement('div'),face=document.createElement('div')
+     const cert=link.matches('summary')
+     shell.setAttribute('aria-hidden','true')
+     shell.style.cssText='position:fixed;inset:0 auto auto 0;pointer-events:none;z-index:30;width:max-content'
+     face.className='work-preview picture'
+     face.style.cssText='position:relative;inset:auto;width:min(238px,39vw,60vh);box-shadow:0 14px 42px #10152426;transform-origin:50% 50%'
+     if(cert){
+      const img=link.nextElementSibling.querySelector('img').cloneNode()
+      img.loading='eager'
+      img.style.cssText='display:block;width:100%;height:auto'
+      const wide=img.src.includes('drdo-')
+      face.style.cssText+=';background:#fff;padding:5px;border-radius:10px;width:min(208px,37vw,39vh);aspect-ratio:'+(wide?'570/415':'570/802')
+      face.append(img)
+     }else{
+      const pic=document.createElement('div')
+      pic.className=art
+      face.append(pic)
+     }
+     shell.append(face);document.body.append(shell);previews.add(shell)
+     const w=face.offsetWidth,h=face.offsetHeight
+     let side=e.clientX+w+54<innerWidth?1:-1
+     const clamp=gsap.utils.clamp
+     const target=p=>[clamp(16,innerWidth-w-16,p.clientX+(side>0?32:-w-32)),clamp(16,innerHeight-h-16,p.clientY-h*.52)]
+     const [x,y]=target(e)
+     gsap.set(shell,{x,y,transformPerspective:950,rotation:side*1.6})
+     gsap.fromTo(face,{autoAlpha:0,scale:.83,rotation:side*5,y:10},
+      {autoAlpha:1,scale:1,rotation:0,y:0,duration:.38,ease:'power3.out'})
+     const chase=(key,duration)=>gsap.quickTo(shell,key,{duration,ease:'power3.out'})
+     const mx=chase('x',.4),my=chase('y',.4),rx=chase('rotationX',.5),ry=chase('rotationY',.5),roll=chase('rotation',.45)
+     const box=link.getBoundingClientRect()
+     active={link,shell,face,side,move(p){
+      if(p.clientX>innerWidth-w-34)side=-1
+      else if(p.clientX<w+34)side=1
+      const [tx,ty]=target(p)
+      mx(tx);my(ty)
+      const u=clamp(-.5,.5,(p.clientX-box.left)/box.width-.5)
+      const v=clamp(-.5,.5,(p.clientY-box.top)/box.height-.5)
+      rx(-v*9);ry(u*10);roll(side*1.6+u*4)
+     }}
+    }
+    on(link,'pointerenter',enter)
+    on(link,'pointermove',e=>{if(!active)enter(e);if(active?.link===link)active.move(e)})
+    on(link,'pointerleave',()=>{if(active?.link===link)dismiss()})
+   }
+   all('.entry').forEach((link,i)=>follow(link,'art a'+i))
+   all('.tile').forEach(link=>follow(link,link.querySelector('.art')?.className))
+   all('#experience summary').forEach(link=>follow(link))
+   on(window,'pointerdown',dismiss,{capture:true})
+   on(window,'scroll',dismiss,{passive:true})
+   on(window,'blur',dismiss)
+   on(window,'resize',dismiss)
+   on(document,'keydown',dismiss)
    all('.tile .picture,.next .picture,.case-intro .picture').forEach(el=>{
     const tiltX=gsap.quickTo(el,'rotationX',{duration:.48}),tiltY=gsap.quickTo(el,'rotationY',{duration:.48})
     gsap.set(el,{transformPerspective:950})
@@ -180,7 +235,7 @@
   return ()=>{
    life.abort();studio.dispose()
    marks.forEach(m=>{m.closest('.sliding')?.classList.remove('sliding');m.remove()})
-   cancelAnimationFrame(raf);lenis?.destroy();cursor.remove();progress.remove()
+   cancelAnimationFrame(raf);lenis?.destroy();previews.forEach(el=>el.remove());progress.remove()
    orbit?.remove();tip?.remove()
    html.classList.remove('animated','tracking')
   }
