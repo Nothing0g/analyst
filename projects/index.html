@@ -1,236 +1,58 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Projects &amp; Case Studies — Shubham Kumar</title>
-  <meta name="description" content="Explore nine case studies by Shubham Kumar across data analytics, data science, software, product thinking, and applied AI.">
-  <link rel="canonical" href="https://nothing0g.github.io/analyst/projects/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://nothing0g.github.io/analyst/projects/">
-  <meta property="og:title" content="All Projects &amp; Case Studies — Shubham Kumar">
-  <meta property="og:description" content="A complete archive of case studies across analytics, software, product thinking, and applied AI.">
-  <meta property="og:image" content="https://nothing0g.github.io/analyst/assets/og-card.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared/report.css?v=cursor-restore-20261027">
-  <link rel="stylesheet" href="projects.css?v=visual-polish-20261027">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"CollectionPage","name":"Shubham Kumar — Project Case Studies","url":"https://nothing0g.github.io/analyst/projects/","about":{"@type":"Person","name":"Shubham Kumar"},"numberOfItems":9}
-  </script>
-</head>
-<body class="focused-report projects-index-page">
-  <a class="skip-link" href="#projectGrid">Skip to projects</a>
-  <div class="scroll-progress-track" aria-hidden="true"><div class="scroll-progress" id="scrollProgress"></div></div>
-  <div class="grid-backdrop" aria-hidden="true"></div>
-  <canvas class="bg-interactive" id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-follow" id="cursorFollow"><span id="cursorFollowText"></span></div>
-  <nav class="dock" aria-label="Project archive navigation"><div class="dock-inner">
-    <a href="#report" class="dock-item active" data-dock data-cursor-text="Archive home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="dock-label">Archive home</span></a>
-    <a href="#projectGrid" class="dock-item" data-dock data-cursor-text="All projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="dock-label">All projects</span></a>
-    <a href="#engineering-ai-filter" class="dock-item" data-dock data-filter-target="engineering-ai" data-cursor-text="Engineering AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94z"/></svg><span class="dock-label">Engineering AI</span></a>
-    <a href="#analytics-filter" class="dock-item" data-dock data-filter-target="analytics" data-cursor-text="Data and analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M12 19V5M20 19v-6"/></svg><span class="dock-label">Data &amp; analytics</span></a>
-    <a href="#product-design-filter" class="dock-item" data-dock data-filter-target="product-design" data-cursor-text="Product and design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="dock-label">Product &amp; design</span></a>
-    <a href="../index.html" class="dock-item" data-cursor-text="Portfolio home" data-transition><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg><span class="dock-label">Portfolio</span></a>
-    <div class="dock-divider"></div>
-    <button class="dock-item" id="dockThemeBtn" data-cursor-text="Toggle theme"><svg id="dockThemeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></svg><span class="dock-label">Toggle theme</span></button>
-  </div></nav>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All projects — Shubham Kumar</title>
+<meta name="description" content="Explore Shubham Kumar’s nine projects in data analytics, product design, software and applied AI, with interactive dashboards and source code.">
+<link rel="canonical" href="https://nothing0g.github.io/analyst/projects/">
+<meta property="og:title" content="All projects — Shubham Kumar"><meta property="og:description" content="Explore Shubham Kumar’s nine projects in data analytics, product design, software and applied AI, with interactive dashboards and source code."><meta property="og:url" content="https://nothing0g.github.io/analyst/projects/">
+<link rel="icon" href="../assets/sk.svg">
+<link rel="preload" as="font" href="../assets/inter.woff2" type="font/woff2" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
+<link rel="stylesheet" href="../site.css"><script defer src="../site.js"></script><script defer src="../vendor/gsap.js"></script><script defer src="../vendor/ScrollTrigger.js"></script><script defer src="../vendor/Flip.js"></script><script defer src="../vendor/lenis.min.js?v=isolated"></script><link rel="stylesheet" href="../vendor/lenis.css"><link rel="stylesheet" href="../motion.css"><script defer src="../vendor/SplitText.js"></script><script defer src="../vendor/DrawSVGPlugin.js"></script><script defer src="../interactions.js"></script><script defer src="../motion.js"></script><link rel="stylesheet" href="../travel.css"><script defer src="../travel.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap site-bar"><a href="../index.html" aria-label="Shubham Kumar home"><span class="brand">SK<span>.</span></span></a>
+<nav id="nav"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#about">About</a></nav>
+<div class="actions">
+<button id="find" aria-label="Search portfolio" title="Search (Ctrl or Cmd + K)"><svg aria-hidden="true" class="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg></button>
+<button id="theme" aria-label="Toggle theme"><svg aria-hidden="true" class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></svg><svg aria-hidden="true" class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<a class="touch" href="#contact">Get in touch</a>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg aria-hidden="true" class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main id="main" class="wrap">
+<section class="archive"><h1>All projects<span>.</span></h1>
+<div class="filter"><button data-filter="all" aria-pressed="true">All work</button><button aria-pressed="false" data-filter="analytics">Data &amp; analytics</button><button aria-pressed="false" data-filter="product-design">Product &amp; design</button><button aria-pressed="false" data-filter="engineering-ai">Engineering AI</button><label><svg aria-hidden="true" class="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input type="search" placeholder="Search projects" aria-label="Filter projects"></label></div>
+<p id="count" role="status">9 projects</p>
+<a class="entry" data-key="analytics" data-find="uber ride demand analytics supply failure operations time series python sql 150000" href="../projects/uber-ride-demand/index.html"><span class="metadata">Data &amp; analytics</span><div><h3>Uber Ride Demand Analytics</h3><p>Separate changing ride volume from service health across 150,000 bookings to ask whether supply failure follows peak demand.</p></div><span>Python · Time series · Operations</span></a><a class="entry" data-key="analytics" data-find="interior lead funnel leak detector business analysis conversion response SLA SQL python power bi synthetic" href="../projects/interior-lead-funnel/index.html"><span class="metadata">Data &amp; analytics</span><div><h3>Interior Lead Funnel Leak Detector</h3><p>A source-level funnel scorecard for 192 fictional enquiries, tracking response speed, consultation, wins, and a follow-up queue.</p></div><span>SQL · Python · Funnel analysis</span></a><a class="entry" data-key="engineering-ai" data-find="turbine maintenance copilot telemetry anomaly detection python fastapi evidence retrieval synthetic" href="../projects/turbine-maintenance-copilot/index.html"><span class="metadata">Engineering AI</span><div><h3>Turbine Maintenance Intelligence Copilot</h3><p>Telemetry quality, rolling anomaly detection, and transparent maintenance-evidence retrieval—combined into a bounded, human-reviewed recommendation.</p></div><span>Python · Anomaly detection · FastAPI</span></a><a class="entry" data-key="engineering-ai" data-find="truestack HCLTech AI hackathon student services assistant team lead backend integration FastAPI LangGraph RAG SQLite citations privacy software" href="../projects/truestack-ai-assistant/index.html"><span class="metadata">Engineering AI</span><div><h3>TrueStack — Student Services AI Assistant</h3><p>A local-first assistant that combines source-cited policy retrieval with deterministic, access-checked student-data tools through one workflow.</p></div><span>FastAPI · LangGraph · RAG</span></a><a class="entry" data-key="analytics" data-find="employee attrition HR analysis classification machine learning overtime recall dashboard python scikit-learn" href="../projects/hr-employee-attrition/index.html"><span class="metadata">Data &amp; analytics</span><div><h3>HR Employee Attrition Analysis</h3><p>Explore employee attrition drivers and compare models with a focus on identifying leavers—not accuracy alone.</p></div><span>Python · scikit-learn · Classification</span></a><a class="entry" data-key="product-design" data-find="CultFit user behavior survey customer insight college students motivation Thunkable MVP fitness product" href="../projects/cultfit-user-behavior/index.html"><span class="metadata">Product &amp; design</span><div><h3>User Behavior Analytics — CultFit</h3><p>Survey research that surfaced motivation as a core barrier to fitness-app use, followed by a competition-led MVP concept.</p></div><span>Survey research · Customer insight · Thunkable</span></a><a class="entry" data-key="product-design" data-find="POSHA battery door latch mechanism mechanical design fusion 360 FEA tolerance DFM" href="../projects/posha-battery-door/index.html"><span class="metadata">Product &amp; design</span><div><h3>POSHA Battery Door Latching Mechanism</h3><p>A three-part wedge-driven latch concept selected through tolerance, fatigue, assembly-risk, and strength trade-offs.</p></div><span>Fusion 360 · FEA · DFM</span></a><a class="entry" data-key="analytics" data-find="loan approval analysis logistic regression risk baseline public data python fairness" href="../projects/loan-approval/index.html"><span class="metadata">Data &amp; analytics</span><div><h3>Loan Approval Analysis</h3><p>An interpretable logistic-regression baseline that examines associations while making class imbalance and fairness limits explicit.</p></div><span>Python · Logistic regression · Risk analysis</span></a><a class="entry" data-key="engineering-ai" data-find="pid engineering document intelligence drawing revision graph extraction validation python evidence" href="../projects/pid-engineering-document-intelligence/index.html"><span class="metadata">Engineering AI</span><div><h3>P&amp;ID Engineering-Document Intelligence</h3><p>Turn a drawing into a traceable engineering graph: extract typed entities, compare revisions, validate connections, and answer narrow questions with source evidence.</p></div><span>Document AI · Graph modeling · Revision diff</span></a><div id="empty" hidden>No projects match. <button>Clear filters</button></div></section></main>
+<footer id="contact"><div class="wrap">
+<h2>Get in touch<span>.</span></h2>
+<p>I'm open to roles in data analytics, data science, product, software development and applied AI.</p>
+<div class="address"><a href="mailto:shubham1sure@gmail.com">shubham1sure@gmail.com</a> <button data-copy="shubham1sure@gmail.com" aria-label="Copy email"><svg aria-hidden="true" class="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button></div>
+<div class="address phone"><a href="tel:+917836878701">+91-7836878701</a><button data-copy="+917836878701" aria-label="Copy phone number"><svg aria-hidden="true" class="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button></div>
+<div class="social"><a href="https://github.com/Nothing0g" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>GitHub</a><a href="https://www.linkedin.com/in/shubham-kumar-diff/" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a><a href="mailto:shubham1sure@gmail.com"><svg aria-hidden="true" class="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a></div>
+<div class="end"><span>© Shubham Kumar</span><a href="../privacy.html">Privacy</a><a href="#top">Back to top</a></div></div></footer>
+<dialog id="search" aria-label="Search portfolio"><div class="query"><svg aria-hidden="true" class="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input type="search" placeholder="Find a project or section" aria-label="Search portfolio"><button aria-label="Close search"><svg aria-hidden="true" class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div class="results"><a href="../index.html#work">Selected work</a><a href="../index.html#experience">Experience</a><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a><a href="../projects/uber-ride-demand/index.html" data-find="uber ride demand analytics supply failure operations time series python sql 150000">Uber Ride Demand Analytics</a><a href="../projects/hr-employee-attrition/index.html" data-find="employee attrition HR analysis classification machine learning overtime recall dashboard python scikit-learn">HR Employee Attrition Analysis</a><a href="../projects/cultfit-user-behavior/index.html" data-find="CultFit user behavior survey customer insight college students motivation Thunkable MVP fitness product">User Behavior Analytics — CultFit</a><a href="../projects/posha-battery-door/index.html" data-find="POSHA battery door latch mechanism mechanical design fusion 360 FEA tolerance DFM">POSHA Battery Door Latching Mechanism</a><a href="../projects/loan-approval/index.html" data-find="loan approval analysis logistic regression risk baseline public data python fairness">Loan Approval Analysis</a><a href="../projects/interior-lead-funnel/index.html" data-find="interior lead funnel leak detector business analysis conversion response SLA SQL python power bi synthetic">Interior Lead Funnel Leak Detector</a><a href="../projects/turbine-maintenance-copilot/index.html" data-find="turbine maintenance copilot telemetry anomaly detection python fastapi evidence retrieval synthetic">Turbine Maintenance Intelligence Copilot</a><a href="../projects/pid-engineering-document-intelligence/index.html" data-find="pid engineering document intelligence drawing revision graph extraction validation python evidence">P&amp;ID Engineering-Document Intelligence</a><a href="../projects/truestack-ai-assistant/index.html" data-find="truestack HCLTech AI hackathon student services assistant team lead backend integration FastAPI LangGraph RAG SQLite citations privacy software">TrueStack — Student Services AI Assistant</a><p hidden>No matches. Try another keyword.</p></div></dialog>
+<!-- Portfolio navigation -->
+<div class="travel" data-context="archive" role="navigation" aria-label="Portfolio navigation">
+<div class="travel-bar">
+<a class="travel-link" aria-label="Home" href="../index.html"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.4 12 3l8.5 7.4v9.1A1.5 1.5 0 0 1 19 21h-4.3v-7H9.3v7H5a1.5 1.5 0 0 1-1.5-1.5Z"/></svg><span class="travel-tip" aria-hidden="true">Home</span></a>
+<a class="travel-link" aria-label="Work" href="../index.html#work"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg><span class="travel-tip" aria-hidden="true">Work</span></a>
+<a class="travel-link" aria-label="All projects" href="../projects/index.html" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="travel-tip" aria-hidden="true">All projects</span></a>
 
-  <header class="topbar report-topbar">
-    <a class="report-brand" href="../index.html" data-transition data-cursor-text="Portfolio home"><i></i> SHUBHAM KUMAR / WORK INDEX</a>
-    <div class="topbar-right report-top-actions">
-      <button class="kbd-chip report-search" id="reportSearch" type="button" data-cursor-text="Search projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span><kbd>⌘K</kbd></button>
-      <a class="report-top-link" data-cursor-text="Back to portfolio" href="../index.html" data-transition><span>Portfolio</span></a>
-      <button class="icon-btn report-icon-btn" id="reportThemeToggle" aria-label="Toggle theme"></button>
-    </div>
-  </header>
+<button class="travel-toggle" type="button" aria-label="Jump to project" aria-controls="project-picker" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 14.5 5.5-5.5 5.5 5.5"/></svg><span class="travel-tip" aria-hidden="true">Jump to project</span></button>
 
-  <main id="report" class="work-main report-main">
-    <section class="work-hero report-section">
-      <div class="work-hero-inner report-section-inner">
-        <p class="work-kicker mono"><span></span> PROJECT ARCHIVE <b>·</b> 09 CASEFILES</p>
-        <div class="work-heading-row">
-          <div>
-            <h1>Work, in context.</h1>
-            <p class="work-lede">A collection of case studies across data analytics, data science, software development, product thinking, and applied AI. Each casefile shows the question, evidence, implementation choices, and limitations.</p>
-          </div>
-          <a class="work-back-link" href="../index.html" data-transition>← Back to portfolio</a>
-        </div>
-        <div class="work-meta-row mono"><span>09 PROJECTS</span><span>03 PRACTICE AREAS</span><span>01 PRINCIPLE: EVIDENCE FIRST</span></div>
-      </div>
-    </section>
 
-    <section id="archive" class="work-archive report-section" aria-labelledby="archive-title">
-      <div class="work-archive-inner report-section-inner reveal">
-        <div class="archive-heading">
-          <div>
-            <p class="archive-eyebrow mono">CASE FILES / 001—009</p>
-            <h2 id="archive-title">Browse the archive</h2>
-          </div>
-          <p id="resultCount" class="result-count mono" aria-live="polite">9 projects</p>
-        </div>
 
-        <div class="archive-controls">
-          <label class="search-wrap">
-            <span class="sr-only">Search projects</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg>
-            <input id="projectSearch" type="search" placeholder="Search projects, tools, or topics" autocomplete="off">
-            <kbd>⌘ K</kbd>
-          </label>
-          <div class="filter-pills" role="group" aria-label="Filter projects by area">
-            <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All work <span>09</span></button>
-            <button class="filter-pill" type="button" id="engineering-ai-filter" data-filter="engineering-ai" aria-pressed="false">Engineering AI <span>03</span></button>
-            <button class="filter-pill" type="button" id="analytics-filter" data-filter="analytics" aria-pressed="false">Data &amp; analytics <span>04</span></button>
-            <button class="filter-pill" type="button" id="product-design-filter" data-filter="product-design" aria-pressed="false">Product &amp; design <span>02</span></button>
-          </div>
-        </div>
-
-        <div class="project-grid" id="projectGrid">
-          <a class="project-card spotlight-card reveal" data-transition data-cursor-text="Open casefile" href="uber-ride-demand/" data-category="analytics" data-search="uber ride demand analytics supply failure operations time series python sql 150000">
-            <div class="project-visual chart-visual" aria-hidden="true">
-              <div class="visual-top mono"><span>BOOKINGS / HOUR</span><span>24H</span></div>
-              <svg viewBox="0 0 520 130" role="presentation"><path class="visual-gridline" d="M0 30H520M0 65H520M0 100H520"/><path class="visual-line strong-line" d="M0 105 L22 112 L44 115 L66 118 L88 120 L110 111 L132 96 L154 78 L176 58 L198 40 L220 51 L242 63 L264 59 L286 67 L308 72 L330 64 L352 51 L374 35 L396 18 L418 26 L440 42 L462 62 L484 81 L520 99"/><path class="visual-line coral-line" d="M0 54 C70 51 95 57 150 54 S240 53 300 54 S420 55 520 52"/></svg>
-              <div class="visual-bottom mono"><span>~9× DEMAND SWING</span><span>~25% FAILURE, FLAT</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta mono"><span>CASE 001 · ANALYTICS</span><span class="project-status">REPORTED</span></div>
-              <h3>Uber Ride Demand Analytics</h3>
-              <p>Separate changing ride volume from service health across 150,000 bookings to ask whether supply failure follows peak demand.</p>
-              <div class="project-card-foot"><div class="project-tags"><span>Python</span><span>Time series</span><span>Operations</span></div><span class="project-open">Read case <b>↗</b></span></div>
-            </div>
-          </a>
-
-          <a class="project-card spotlight-card reveal" data-transition data-cursor-text="Open casefile" href="hr-employee-attrition/" data-category="analytics" data-search="employee attrition HR analysis classification machine learning overtime recall dashboard python scikit-learn">
-            <div class="project-visual attrition-visual" aria-hidden="true">
-              <div class="visual-top mono"><span>ATTRITION / OVERTIME</span><span>1,470 EMPLOYEES</span></div>
-              <div class="comparison-bars"><span><i>Overtime</i><b style="--bar:82%">31%</b></span><span><i>No overtime</i><b style="--bar:27%">10%</b></span></div>
-              <div class="visual-bottom mono"><span>3.1× RATE DIFFERENCE</span><span>EDA + MODEL</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta mono"><span>CASE 002 · ANALYTICS</span><span class="project-status">REPORTED</span></div>
-              <h3>HR Employee Attrition Analysis</h3>
-              <p>Explore employee attrition drivers and compare models with a focus on identifying leavers—not accuracy alone.</p>
-              <div class="project-card-foot"><div class="project-tags"><span>Python</span><span>scikit-learn</span><span>Classification</span></div><span class="project-open">Read case <b>↗</b></span></div>
-            </div>
-          </a>
-
-          <a class="project-card spotlight-card reveal" data-transition data-cursor-text="Open casefile" href="cultfit-user-behavior/" data-category="product-design" data-search="CultFit user behavior survey customer insight college students motivation Thunkable MVP fitness product">
-            <div class="project-visual cultfit-visual" aria-hidden="true">
-              <div class="visual-top mono"><span>USER RESEARCH / GEN Z FITNESS</span><span>~200 RESPONSES</span></div>
-              <div class="motivation-pulse"><span>ACCESS</span><i></i><b>MOTIVATION</b><i></i><span>COMPETITION</span></div>
-              <div class="visual-bottom mono"><span>ONE INSIGHT → ONE MVP</span><span>THUNKABLE</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta mono"><span>CASE 003 · PRODUCT &amp; DESIGN</span><span class="project-status">FIELD STUDY</span></div>
-              <h3>User Behavior Analytics — CultFit</h3>
-              <p>Survey research that surfaced motivation as a core barrier to fitness-app use, followed by a competition-led MVP concept.</p>
-              <div class="project-card-foot"><div class="project-tags"><span>Survey research</span><span>Customer insight</span><span>Thunkable</span></div><span class="project-open">Read case <b>↗</b></span></div>
-            </div>
-          </a>
-
-          <a class="project-card spotlight-card reveal" data-transition data-cursor-text="Open casefile" href="posha-battery-door/" data-category="product-design" data-search="POSHA battery door latch mechanism mechanical design fusion 360 FEA tolerance DFM">
-            <div class="project-visual mechanism-visual" aria-hidden="true">
-              <div class="visual-top mono"><span>CONCEPT / FORCE PATH</span><span>3 PARTS</span></div>
-              <div class="mechanism-diagram"><span class="mech-button">INPUT</span><i></i><b>45° WEDGE</b><i></i><span class="mech-latch">LATCH</span></div>
-              <div class="visual-bottom mono"><span>40.95 MPa PEAK STRESS</span><span>FoS ≈ 1.5</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta mono"><span>CASE 004 · PRODUCT &amp; DESIGN</span><span class="project-status">REPORTED</span></div>
-              <h3>POSHA Battery Door Latching Mechanism</h3>
-              <p>A three-part wedge-driven latch concept selected through tolerance, fatigue, assembly-risk, and strength trade-offs.</p>
-              <div class="project-card-foot"><div class="project-tags"><span>Fusion 360</span><span>FEA</span><span>DFM</span></div><span class="project-open">Read case <b>↗</b></span></div>
-            </div>
-          </a>
-
-          <a class="project-card spotlight-card reveal" data-transition data-cursor-text="Open casefile" href="loan-approval/" data-category="analytics" data-search="loan approval analysis logistic regression risk baseline public data python fairness">
-            <div class="project-visual loan-visual" aria-hidden="true">
-              <div class="visual-top mono"><span>MODEL CHECK / HOLDOUT</span><span>BASELINE</span></div>
-              <div class="recall-bars"><span><i>Approved recall</i><b style="--bar:98%">0.98</b></span><span><i>Not-approved recall</i><b style="--bar:42%">0.42</b></span></div>
-              <div class="visual-bottom mono"><span>ACCURACY ≠ WHOLE STORY</span><span>70 / 30 SPLIT</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta mono"><span>CASE 005 · ANALYTICS</span><span class="project-status">BASELINE</span></div>
-              <h3>Loan Approval Analysis</h3>
-              <p>An interpretable logistic-regression baseline that examines associations while making class imbalance and fairness limits explicit.</p>
-              <div class="project-card-foot"><div class="project-tags"><span>Python</span><span>Logistic regression</span><span>Risk analysis</span></div><span class="project-open">Read case <b>↗</b></span></div>
-            </div>
-          </a>
-
-          <a class="project-card spotlight-card reveal" data-transition data-cursor-text="Open casefile" href="interior-lead-funnel/" data-category="analytics" data-search="interior lead funnel leak detector business analysis conversion response SLA SQL python power bi synthetic">
-            <div class="project-visual funnel-visual" aria-hidden="true">
-              <div class="visual-top mono"><span>LEAD FUNNEL / SAMPLE DATA</span><span>192 LEADS</span></div>
-              <div class="funnel-bars"><span style="--bar:100%"><i>Enquiry</i><b>192</b></span><span style="--bar:76%"><i>Consultation</i><b>146</b></span><span style="--bar:37%"><i>Won</i><b>71</b></span></div>
-              <div class="visual-bottom mono"><span>4-HOUR RESPONSE SLA</span><span>BY SOURCE</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta mono"><span>CASE 006 · ANALYTICS</span><span class="project-status">SYNTHETIC</span></div>
-              <h3>Interior Lead Funnel Leak Detector</h3>
-              <p>A source-level funnel scorecard for 192 fictional enquiries, tracking response speed, consultation, wins, and a follow-up queue.</p>
-              <div class="project-card-foot"><div class="project-tags"><span>SQL</span><span>Python</span><span>Funnel analysis</span></div><span class="project-open">Read case <b>↗</b></span></div>
-            </div>
-          </a>
-
-          <a class="project-card spotlight-card reveal project-card-featured" data-transition data-cursor-text="Open casefile" href="turbine-maintenance-copilot/" data-category="engineering-ai" data-search="turbine maintenance copilot telemetry anomaly detection python fastapi evidence retrieval synthetic">
-            <div class="project-visual turbine-visual" aria-hidden="true">
-              <div class="visual-top mono"><span>LP-BRG-02 / TELEMETRY</span><span class="live-dot"></span></div>
-              <svg viewBox="0 0 520 150" role="presentation"><path class="visual-gridline" d="M0 30H520M0 75H520M0 120H520"/><path class="visual-line faint-line" d="M0 98 C40 90 55 108 92 93 S150 101 189 88 S251 102 290 75 S349 89 389 57 S451 68 520 27"/><path class="visual-line strong-line" d="M0 109 C40 104 60 94 96 103 S150 84 194 91 S252 76 294 82 S350 62 391 69 S450 42 520 46"/><circle class="visual-point" cx="391" cy="69" r="5"/><circle class="visual-alert" cx="520" cy="46" r="7"/></svg>
-              <div class="visual-bottom mono"><span>TREND → REVIEW</span><span>144 ROWS</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta mono"><span>CASE 007 · ENGINEERING AI</span><span class="project-status">PROTOTYPE</span></div>
-              <h3>Turbine Maintenance Intelligence Copilot</h3>
-              <p>Telemetry quality, rolling anomaly detection, and transparent maintenance-evidence retrieval—combined into a bounded, human-reviewed recommendation.</p>
-              <div class="project-card-foot"><div class="project-tags"><span>Python</span><span>Anomaly detection</span><span>FastAPI</span></div><span class="project-open">Read case <b>↗</b></span></div>
-            </div>
-          </a>
-
-          <a class="project-card spotlight-card reveal project-card-featured" data-transition data-cursor-text="Open casefile" href="pid-engineering-document-intelligence/" data-category="engineering-ai" data-search="pid engineering document intelligence drawing revision graph extraction validation python evidence">
-            <div class="project-visual pid-visual" aria-hidden="true">
-              <div class="visual-top mono"><span>P100-UTILITIES / REVISION PAIR</span><span class="revision-label">A → B</span></div>
-              <div class="pid-mini-flow"><span>TK-101</span><i></i><b>P-101</b><i></i><span>E-101</span></div>
-              <div class="pid-changes"><span><b>+ FT-101</b> added instrument</span><span><b>− PT-101</b> removed instrument</span><span><b>✓ 5</b> entities linked to evidence</span></div>
-              <div class="visual-bottom mono"><span>GRAPH VALIDATION</span><span>SYNTHETIC P&amp;ID</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta mono"><span>CASE 008 · ENGINEERING AI</span><span class="project-status">PROTOTYPE</span></div>
-              <h3>P&amp;ID Engineering-Document Intelligence</h3>
-              <p>Turn a drawing into a traceable engineering graph: extract typed entities, compare revisions, validate connections, and answer narrow questions with source evidence.</p>
-              <div class="project-card-foot"><div class="project-tags"><span>Document AI</span><span>Graph modeling</span><span>Revision diff</span></div><span class="project-open">Read case <b>↗</b></span></div>
-            </div>
-          </a>
-
-          <a class="project-card spotlight-card reveal project-card-featured" data-transition data-cursor-text="Open casefile" href="truestack-ai-assistant/" data-category="engineering-ai" data-search="truestack HCLTech AI hackathon student services assistant team lead backend integration FastAPI LangGraph RAG SQLite citations privacy software">
-            <div class="project-visual pid-visual" aria-hidden="true">
-              <div class="visual-top mono"><span>REQUEST / ROUTED WORKFLOW</span><span class="revision-label">LOCAL</span></div>
-              <div class="pid-mini-flow"><span>QUESTION</span><i></i><b>LANGGRAPH</b><i></i><span>TOOLS</span></div>
-              <div class="pid-changes"><span><b>RAG</b> cited policy</span><span><b>SQL</b> deterministic tools</span><span><b>✓</b> audit trace</span></div>
-              <div class="visual-bottom mono"><span>FASTAPI + PYDANTIC</span><span>TEAM-LED</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta mono"><span>CASE 009 · ENGINEERING AI</span><span class="project-status">HACKATHON</span></div>
-              <h3>TrueStack — Student Services AI Assistant</h3>
-              <p>A local-first assistant that combines source-cited policy retrieval with deterministic, access-checked student-data tools through one workflow.</p>
-              <div class="project-card-foot"><div class="project-tags"><span>FastAPI</span><span>LangGraph</span><span>RAG</span></div><span class="project-open">Read case <b>↗</b></span></div>
-            </div>
-          </a>
-        </div>
-        <div class="empty-state" id="emptyState" hidden>No projects match that search. Try a different keyword or filter.</div>
-        <p class="archive-note">The engineering AI demos use synthetic telemetry, authored procedures, and synthetic P&amp;ID sheets. They are portfolio prototypes—not plant deployments, autonomous systems, design approvals, or safety certifications.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="report-footer work-footer"><span>© 2026 Shubham Kumar · Project archive</span><div class="report-footer-links"><a href="../index.html" data-transition>Portfolio home</a><a href="mailto:shubham1sure@gmail.com">Get in touch</a></div></footer>
-<div class="chart-tooltip" aria-hidden="true"></div>
-  <div class="cmdk-overlay" id="cmdkOverlay"><div class="cmdk-box"><div class="cmdk-input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input class="cmdk-input" id="cmdkInput" type="text" placeholder="Type a command or search…" autocomplete="off"><span class="cmdk-esc">ESC</span></div><div class="cmdk-list" id="cmdkList"></div></div></div>
-  <div class="wash-overlay" id="washOverlay"></div>
-  <button class="back-to-top" id="backToTop" aria-label="Back to top" data-cursor-text="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
-  <div class="toast-wrap" id="toastWrap"></div>
-
-  <script src="shared/report-shell.js?v=visual-polish-20261027"></script>
-  <script src="projects.js"></script>
-</body>
-</html>
+<a class="travel-link" aria-label="Contact" href="#contact"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span class="travel-tip" aria-hidden="true">Contact</span></a>
+<button type="button" class="travel-search" aria-label="Search portfolio" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5"/></svg><span class="travel-tip" aria-hidden="true">Search</span></button>
+</div>
+<div id="project-picker" hidden data-lenis-prevent><div>Jump to project</div><a href="../projects/uber-ride-demand/index.html"><span>01</span>Uber ride demand</a>
+<a href="../projects/interior-lead-funnel/index.html"><span>02</span>Lead conversion</a>
+<a href="../projects/turbine-maintenance-copilot/index.html"><span>03</span>Turbine maintenance</a>
+<a href="../projects/truestack-ai-assistant/index.html"><span>04</span>TrueStack</a>
+<a href="../projects/hr-employee-attrition/index.html"><span>05</span>Employee attrition</a>
+<a href="../projects/cultfit-user-behavior/index.html"><span>06</span>CultFit research</a>
+<a href="../projects/posha-battery-door/index.html"><span>07</span>POSHA battery latch</a>
+<a href="../projects/loan-approval/index.html"><span>08</span>Loan approvals</a>
+<a href="../projects/pid-engineering-document-intelligence/index.html"><span>09</span>P&amp;ID revision analysis</a></div>
+</div>
+<!-- End navigation -->
+<div id="notice" role="status"></div></body></html>

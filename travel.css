@@ -1,0 +1,91 @@
+/* Fixed navigation stays separate from report tabs and the mobile header. */
+html{scroll-padding-bottom:100px}
+footer#contact{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#notice{bottom:calc(94px + env(safe-area-inset-bottom));z-index:101}
+.travel{
+ --glass:color-mix(in srgb,var(--paper) 89%,transparent);
+ --wash:color-mix(in srgb,var(--orange) 11%,var(--paper));
+ --lift:0 10px 35px #13254919,0 2px 6px #1422380d;
+ position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;
+ z-index:98;font:540 14px/1.25 Inter,Arial,sans-serif;letter-spacing:-.025em;color:var(--ink);
+}
+[data-theme=dark] .travel{--glass:color-mix(in srgb,#262a35 91%,transparent);--lift:0 8px 32px #06091661,0 2px 6px #07091140}
+.travel-bar,#project-picker{
+ border:1px solid color-mix(in srgb,var(--ink) 13%,transparent);
+ background:var(--glass);box-shadow:var(--lift);backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%)
+}
+.travel-bar{display:flex;align-items:center;gap:3px;padding:6px;border-radius:50px}
+.travel-bar :is(a,button){display:flex;position:relative;align-items:center;justify-content:center;gap:7px;white-space:nowrap;
+ color:inherit;min-width:44px;height:44px;border-radius:30px;padding:0 10px;transition:background-color .2s,color .2s;touch-action:manipulation}
+.travel-bar .travel-link{padding:0}
+.travel-bar .travel-arrow{padding:0}
+.travel-bar svg{width:19px;height:19px}
+.travel[data-context=report] .travel-bar .travel-link:nth-child(2){margin-right:10px}
+.travel[data-context=report] .travel-bar .travel-link:nth-child(2):after{content:"";position:absolute;left:calc(100% + 6px);height:19px;width:1px;background:var(--line)}
+.travel-bar [aria-current],.travel-bar button[aria-expanded=true],#project-picker [aria-current=page]{color:var(--hover);background:var(--wash)}
+.travel-bar .travel-toggle{font-variant-numeric:tabular-nums;font-size:13px;gap:5px}
+.travel-toggle b{color:var(--muted);font-weight:400;margin:0 1px}
+.travel-toggle svg{width:19px;transition:rotate .32s}
+.travel-toggle[aria-expanded=true] svg{rotate:180deg}
+.travel-tip{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translate(-50%,4px);pointer-events:none;opacity:0;background:var(--ink);color:var(--paper);font-size:13px;padding:8px 13px;border-radius:12px;transition:opacity .17s,transform .23s}
+#project-picker{position:absolute;bottom:calc(100% + 10px);width:min(335px,94vw);left:50%;translate:-50% 0;max-height:calc(100dvh - 172px - env(safe-area-inset-bottom));padding:8px;overflow:auto;overscroll-behavior:contain;border-radius:24px;transform-origin:50% 100%}
+#project-picker>div{font-size:13px;color:var(--muted);padding:11px 14px}
+#project-picker a{display:flex;gap:15px;align-items:center;min-height:43px;padding:9px 14px;border-radius:14px}
+#project-picker span{color:var(--muted);font:450 12px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#project-picker svg{margin-left:auto;width:17px}
+.travel :focus-visible{outline-offset:-2px}
+.travel [hidden]{display:none!important}
+body:has(dialog[open],#nav.open) .travel{visibility:hidden!important}
+@media (hover:hover){
+ .travel-bar :is(a,button):hover,#project-picker a:hover{background:var(--wash);color:var(--hover)}
+ .travel:not(.expanded) :is(a,button):hover .travel-tip{opacity:1;transform:translate(-50%,0);transition-delay:.15s}
+}
+@media(max-height:440px){#project-picker{max-height:calc(100dvh - 100px)}.travel{bottom:8px}}
+@media(prefers-reduced-motion:reduce){.travel *{transition:none!important}}
+@media print{.travel{display:none}footer#contact{padding-bottom:30px}}
+
+
+
+/* Scroll mode frees the middle of the page for reading. */
+header{transition:background-color .24s,backdrop-filter .24s}
+header.reading{pointer-events:none;box-shadow:none;background:transparent;backdrop-filter:none}
+header.reading :is(.brand,#theme,.touch){pointer-events:auto}
+header.reading .site-bar>a{pointer-events:auto;border-radius:16px;background:color-mix(in srgb,var(--paper) 93%,transparent);box-shadow:0 0 0 7px color-mix(in srgb,var(--paper) 93%,transparent)}
+header .site-bar>a{transform-origin:left center}
+header .site-bar .actions{transform-origin:right center}
+header.reading .actions{pointer-events:auto;background:var(--glass,var(--paper));border-radius:40px}
+header.reading :is(#menu,#find){position:absolute;pointer-events:none}
+header.reading .actions{padding:4px;box-shadow:0 2px 14px #151a2910}
+header.reading .touch{margin:0 0 0 5px}
+header.reading #nav{pointer-events:none}
+header .reading-progress{top:0;bottom:auto}
+.travel[data-context=home]:not([aria-hidden]){visibility:hidden}
+.travel[aria-hidden=true]{pointer-events:none}
+.travel .travel-search{color:var(--muted)}
+
+/* Edge controls can travel outside the normal content measure. */
+header .site-bar{transition:width .42s cubic-bezier(.2,.8,.24,1)}
+header.reading .site-bar{width:calc(100% - 40px)}
+.travel-bar .travel-link[aria-current=location]{background:var(--wash);color:var(--hover)}
+.travel:not(.expanded) :focus-visible .travel-tip{opacity:1;transform:translate(-50%,0)}
+.travel-bar :is(.travel-arrow,.travel-toggle,.travel-search){width:44px;padding:0}
+.travel{width:max-content;max-width:calc(100vw - 20px)}
+.travel-bar{justify-content:center}
+.travel-tip{max-width:65vw;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:760px){
+ header.reading .site-bar{width:calc(100% - 28px)}
+ .travel{bottom:calc(12px + env(safe-area-inset-bottom))}
+ .travel-bar{padding:4px;gap:1px}
+ .travel-bar :is(a,button){height:44px;width:43px;min-width:0}
+ .travel-bar :is(a,button):first-child .travel-tip{left:100%}
+ .travel-bar :is(a,button):last-child .travel-tip{left:0}
+}
+@media(max-width:440px){
+ .travel-bar{gap:0}
+ .travel-bar :is(a,button){flex:0 1 42px;min-width:0;width:42px}
+ .travel[data-context=home] .travel-bar :is(a,button){width:min(11vw,42px)}
+ .travel[data-context=report] .travel-arrow .travel-tip{left:auto;right:-40px;transform:translateY(0)}
+ .travel[data-context=report] .travel-arrow[rel=prev] .travel-tip{left:-40px;right:auto}
+}
+@media(max-height:440px){.travel{bottom:6px}}

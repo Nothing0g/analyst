@@ -1,448 +1,76 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>
-  (() => {
-    let theme = "light";
-    try { theme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (error) {}
-    document.documentElement.setAttribute("data-theme", theme);
-  })();
-</script>
-<title>Shubham Kumar — Data, Software &amp; AI Portfolio</title>
-<meta name="description" content="Shubham Kumar’s portfolio across data analytics, data science, software development, product thinking, and applied AI—using Python, SQL, machine learning, APIs, and evidence-grounded workflows.">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shubham Kumar — Data, Software &amp; Applied AI</title>
+<meta name="description" content="Shubham Kumar, mechanical engineering student at Delhi Technological University. Projects in data analysis, software, applied AI and product design.">
 <link rel="canonical" href="https://nothing0g.github.io/analyst/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://nothing0g.github.io/analyst/">
-<meta property="og:title" content="Shubham Kumar — Data, Software &amp; AI Portfolio">
-<meta property="og:description" content="Projects across analytics, data science, product thinking, software development, and applied AI.">
-<meta property="og:image" content="https://nothing0g.github.io/analyst/assets/og-card.svg">
-<meta property="og:image:alt" content="Shubham Kumar — Data, Software &amp; AI portfolio">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='monospace'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=cursor-restore-20261027">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {"@type":"Person","@id":"https://nothing0g.github.io/analyst/#person","name":"Shubham Kumar","url":"https://nothing0g.github.io/analyst/","jobTitle":"Mechanical Engineering Student","sameAs":["https://github.com/Nothing0g","https://www.linkedin.com/in/shubham-kumar-diff/"]},
-    {"@type":"WebSite","@id":"https://nothing0g.github.io/analyst/#website","url":"https://nothing0g.github.io/analyst/","name":"Shubham Kumar — Data, Software & AI Portfolio","about":{"@id":"https://nothing0g.github.io/analyst/#person"}}
-  ]
-}
-</script>
-</head>
-<body>
-<a href="#main" class="skip-link">Skip to main content</a>
-<div class="scroll-progress-track" aria-hidden="true"><div class="scroll-progress" id="scrollProgress"></div></div>
+<meta property="og:title" content="Shubham Kumar — Data, Software &amp; Applied AI"><meta property="og:description" content="Shubham Kumar, mechanical engineering student at Delhi Technological University. Projects in data analysis, software, applied AI and product design."><meta property="og:url" content="https://nothing0g.github.io/analyst/">
+<link rel="icon" href="assets/sk.svg">
+<link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script><script defer src="vendor/gsap.js"></script><script defer src="vendor/ScrollTrigger.js"></script><script defer src="vendor/Flip.js"></script><script defer src="vendor/lenis.min.js?v=isolated"></script><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="motion.css"><script defer src="vendor/SplitText.js"></script><script defer src="vendor/DrawSVGPlugin.js"></script><script defer src="interactions.js"></script><script defer src="motion.js"></script>
+<script defer src="vendor/three.r134.min.js"></script>
+<script defer src="vendor/vanta.fog.min.js"></script>
+<script defer src="hero-fog.js"></script><link rel="stylesheet" href="travel.css"><script defer src="travel.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap site-bar"><a href="#top" aria-label="Shubham Kumar home"><span class="brand">SK<span>.</span></span></a>
+<nav id="nav"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+<div class="actions">
+<button id="find" aria-label="Search portfolio" title="Search (Ctrl or Cmd + K)"><svg aria-hidden="true" class="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg></button>
+<button id="theme" aria-label="Toggle theme"><svg aria-hidden="true" class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></svg><svg aria-hidden="true" class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<a class="touch" href="#contact">Get in touch</a>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg aria-hidden="true" class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<div class="intro">
 
-<div class="grid-backdrop" aria-hidden="true"></div>
-<canvas class="bg-interactive" id="bgCanvas" aria-hidden="true"></canvas>
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-<div class="cursor-follow" id="cursorFollow" aria-hidden="true"><span id="cursorFollowText"></span></div>
-
-<!-- DOCK NAV -->
-<nav class="dock" aria-label="Section navigation">
-  <div class="dock-inner">
-    <a href="#hero" class="dock-item" data-dock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="dock-label">Home</span></a>
-    <a href="#about" class="dock-item" data-dock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg><span class="dock-label">About</span></a>
-    <a href="#experience" class="dock-item" data-dock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M12 19V5M20 19v-6"/></svg><span class="dock-label">Experience</span></a>
-    <a href="#cases" class="dock-item" data-dock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="dock-label">Projects</span></a>
-    <a href="#toolkit" class="dock-item" data-dock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94z"/></svg><span class="dock-label">Skills</span></a>
-    <a href="#contact" class="dock-item" data-dock><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg><span class="dock-label">Contact</span></a>
-    <div class="dock-divider"></div>
-    <button class="dock-item" id="dockThemeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" id="dockThemeIcon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span class="dock-label">Toggle theme</span></button>
-  </div>
-</nav>
-
-<!-- TOP BAR -->
-<div class="topbar">
-  <span class="topbar-brand mono"><span class="dot"></span> SHUBHAM KUMAR</span>
-  <div class="topbar-right">
-    <button class="kbd-chip" id="cmdkTrigger" aria-label="Search portfolio" aria-haspopup="dialog" aria-controls="cmdkOverlay" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <span class="cmdk-trigger-text">Search</span>
-      <kbd>⌘K</kbd>
-    </button>
-    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" id="themeIcon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    </button>
-  </div>
-</div>
-
-<!-- ============ HERO ============ -->
-<main id="main" tabindex="-1">
-<section class="hero" id="hero">
-  <div class="hero-scanline" aria-hidden="true"></div>
-
-  <div class="hero-float-icons" id="heroIconsDA" aria-hidden="true">
-    <div class="hero-float-icon" style="top:16%; left:9%;"><div class="hfi-inner" style="animation-delay:.1s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div></div>
-    <div class="hero-float-icon" style="top:14%; left:83%;"><div class="hfi-inner" style="animation-delay:.7s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div></div>
-    <div class="hero-float-icon" style="top:52%; left:4%;"><div class="hfi-inner" style="animation-delay:1.3s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div></div>
-    <div class="hero-float-icon" style="top:56%; left:88%;"><div class="hfi-inner" style="animation-delay:.4s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/></svg></div></div>
-    <div class="hero-float-icon" style="top:80%; left:15%;"><div class="hfi-inner" style="animation-delay:1s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div></div>
-    <div class="hero-float-icon" style="top:78%; left:85%;"><div class="hfi-inner" style="animation-delay:1.6s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></div></div>
-  </div>
-  <div class="hero-inner">
-    <div class="hero-eyebrow mono">
-      <span class="pulse-dot"></span> New Delhi · Mechanical Engineering, DTU
-    </div>
-
-    <h1 class="hero-name"><span class="shimmer-text">Shubham Kumar</span></h1>
-
-    <div class="hero-role">
-      <span class="mono">Data · Software · Applied AI</span>
-    </div>
-
-    <p class="hero-sub">
-       I turn messy data and ambiguous questions into clear decisions, reliable analysis, and useful software.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#cases" class="btn btn-primary">
-        <span>Review the work</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a href="mailto:shubham1sure@gmail.com" class="btn btn-ghost">Get in touch</a>
-    </div>
-
-    <div class="terminal">
-      <div class="terminal-bar" id="terminalBar" title="psst...">
-        <span class="tb-dot r"></span><span class="tb-dot y"></span><span class="tb-dot g"></span>
-        <span class="terminal-label mono">shubham — casefile.sh</span>
-      </div>
-      <div class="terminal-body mono" id="terminalBody" role="img" aria-label="Portfolio summary: Python, SQL, FastAPI, machine learning, retrieval workflows, and product-focused software."><div>~ $ who_am_i</div><div>→ Data · Software · AI · Mechanical Engineering background</div><div>~ $ stack</div><div>→ Python · SQL · FastAPI · ML · RAG</div><div>~ $ currently</div><div>→ Open to data, product, software and AI roles</div></div>
-    </div>
-  </div>
+<h1>Shubham<br>Kumar<span>.</span></h1>
+<p>I’m a mechanical engineering student at DTU, working across data, software and applied AI.</p>
+<div class="social"><a href="https://github.com/Nothing0g" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>GitHub</a><a href="https://www.linkedin.com/in/shubham-kumar-diff/" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a><a href="mailto:shubham1sure@gmail.com"><svg aria-hidden="true" class="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a></div></div>
+<div id="hero-fog" aria-hidden="true"></div>
 </section>
-
-<!-- ============ 01 · PROFILE ============ -->
-<section id="about" class="section">
-  <div class="inner">
-    <h2 class="section-label reveal">
-      <span class="mono tag-num">FILE / 01</span><span class="label-rule"></span>
-      <span class="mono label-text">About</span>
-    </h2>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p>I'm Shubham, a Mechanical Engineering student at Delhi Technological University who enjoys turning messy questions into useful tools and decisions. My work spans data analytics, machine-learning baselines, business and product questions, and software systems that connect APIs, retrieval, and deterministic tools.</p>
-        <p>I work with Python, SQL, data cleaning, dashboards, model evaluation, API development, and structured problem-solving. I care about whether a result is explainable, tested, and useful—not just whether a demo looks convincing.</p>
-        <p>My experience ranges from NTPC turbine-maintenance workflows, EIL plant design, and DRDO–SSPL research to business casework, a Django IPO application, and the CultFit fitness-challenge MVP. I have also led backend and integration work on a three-person AI hackathon project.</p>
-      </div>
-      <div class="fact-list reveal">
-        <div class="fact"><span class="fact-k mono">Education</span><span class="fact-v">B.Tech, Mechanical Engg. — DTU</span></div>
-        <div class="fact"><span class="fact-k mono">Timeline</span><span class="fact-v">Aug '23 — May '27</span></div>
-        <div class="fact"><span class="fact-k mono">Based in</span><span class="fact-v">New Delhi, India</span></div>
-        <div class="fact"><span class="fact-k mono">Data stack</span><span class="fact-v">Python · SQL · pandas · scikit-learn</span></div>
-        <div class="fact"><span class="fact-k mono">Software &amp; AI</span><span class="fact-v">FastAPI · Django · RAG · LangGraph · SQLite</span></div>
-        <div class="fact"><span class="fact-k mono">Engineering background</span><span class="fact-v">AutoCAD · Fusion 360 · CAESAR II</span></div>
-        <div class="fact">
-          <span class="fact-k mono">Email</span>
-          <div class="fact-v-wrap">
-            <span class="fact-v">shubham1sure@gmail.com</span>
-            <button class="copy-btn" data-copy="shubham1sure@gmail.com" aria-label="Copy email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="fact">
-          <span class="fact-k mono">Phone</span>
-          <div class="fact-v-wrap">
-            <span class="fact-v">+91-7836878701</span>
-            <button class="copy-btn" data-copy="+917836878701" aria-label="Copy phone number">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 02 · CASE LOG (roadmap) ============ -->
-<section id="experience" class="section">
-  <div class="inner">
-    <h2 class="section-label reveal">
-      <span class="mono tag-num">FILE / 02</span><span class="label-rule"></span>
-      <span class="mono label-text">Experience</span>
-    </h2>
-    <p class="section-lede reveal">A roadmap of where the work happened, in order.</p>
-
-    <div class="roadmap">
-      <div class="roadmap-item reveal">
-        <div class="roadmap-node roadmap-node-next">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
-        </div>
-        <div class="roadmap-card roadmap-card-next spotlight-card">
-          <div class="roadmap-top">
-            <span class="roadmap-status roadmap-status-next">Up next</span>
-          </div>
-          <h3 class="tl-role">Next role across data, software &amp; AI</h3>
-          <div class="tl-org mono">Analytics · Data Science · Product · Software · Applied AI</div>
-        </div>
-      </div>
-      <div class="roadmap-item reveal">
-        <div class="roadmap-node">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-        </div>
-        <div class="roadmap-card spotlight-card">
-          <div class="roadmap-top">
-            <span class="roadmap-status">Completed</span>
-            <span class="tl-date mono">Jun '26 - Jul '26</span>
-          </div>
-          <h3 class="tl-role">Summer Trainee — Turbine Maintenance Department</h3>
-          <div class="tl-org mono">NTPC Dadri | Gautam Budh Nagar, UP</div>
-          <ul class="tl-points">
-            <li>Analyzed operational and maintenance data across HP/LP turbine sections of a 2000 MW coal-based thermal plant to study performance patterns in steam turbine operation and stage-wise energy conversion</li>
-            <li>Evaluated condition-based vs. preventive maintenance protocols (lubrication systems, governing mechanisms, bearing inspection), identifying process gaps under departmental guidance</li>
-            <li>Synthesized findings into a 40-page technical report, cross-referencing verified plant data with P&amp;ID references to support maintenance decision-making</li>
-          </ul>
-        </div>
-      </div>
-      <div class="roadmap-item reveal">
-        <div class="roadmap-node">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-        </div>
-        <div class="roadmap-card spotlight-card">
-          <div class="roadmap-top">
-            <span class="roadmap-status">Completed</span>
-            <span class="tl-date mono">May '26 — Jul '26</span>
-          </div>
-          <h3 class="tl-role">Analyst Fellowship</h3>
-          <div class="tl-org mono">CrackNonTech · Delhi</div>
-          <ul class="tl-points">
-            <li>Solved guesstimates and live business cases across profitability, market-entry, and industry analysis under time pressure.</li>
-            <li>Presented data-driven recommendations via stakeholder-ready decks, tuning depth from technical detail to executive summary.</li>
-            <li>Applied SQL and Python to real business datasets, converting raw data into decision-ready recommendations for non-technical stakeholders.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="roadmap-item reveal">
-        <div class="roadmap-node">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-        </div>
-        <div class="roadmap-card spotlight-card">
-          <div class="roadmap-top">
-            <span class="roadmap-status">Completed</span>
-            <span class="tl-date mono">Dec '25 — Jan '26</span>
-          </div>
-          <h3 class="tl-role">Research Intern</h3>
-          <div class="tl-org mono">DRDO – SSPL · Delhi</div>
-          <ul class="tl-points">
-            <li>Analyzed Pulse Tube Refrigerator (PTR) and Dilution Refrigeration thermodynamic cycles for ultra-low-temperature defense electronics applications.</li>
-            <li>Examined cryogenic system schematics and cooling parameters for precision sensing components operating below 4K.</li>
-            <li>Co-authored a group technical report under senior SSPL scientists in a structured, peer-reviewed framework.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="roadmap-item reveal">
-        <div class="roadmap-node">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-        </div>
-        <div class="roadmap-card spotlight-card">
-          <div class="roadmap-top">
-            <span class="roadmap-status">Completed</span>
-            <span class="tl-date mono">Jun '25 — Jul '25</span>
-          </div>
-          <h3 class="tl-role">Plant Design Intern</h3>
-          <div class="tl-org mono">Engineers India Limited (EIL) · Gurugram</div>
-          <ul class="tl-points">
-            <li>Created plant layout and piping drawings in AutoCAD for live government infrastructure projects, incorporating senior engineers' design feedback.</li>
-            <li>Worked with ASME/IS piping standards, GD&amp;T principles, and CAESAR II pipe-stress analysis to evaluate fabrication readiness.</li>
-            <li>Automated a recurring Excel reporting workflow for spend data and received an 'Excellent' final performance rating.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 03 · CASE FILES ============ -->
-<section id="cases" class="section">
-  <div class="inner">
-    <h2 class="section-label reveal">
-      <span class="mono tag-num">FILE / 03</span><span class="label-rule"></span>
-      <span class="mono label-text">Projects</span>
-    </h2>
-    <p class="section-lede reveal">Selected work across analytics, business problems, and AI-powered software. Each casefile explains the approach, evidence, and limitations; the full archive has more.</p>
-
-    <div class="case-list" id="caseList">
-      <a href="projects/uber-ride-demand/" class="case-card spotlight-card reveal" data-cursor-text="View report">
-        <div class="case-top"><div><div class="case-id mono">CASE NO. 001 · Jun — Jul '26</div><h3 class="case-title">Uber Ride Demand Analytics</h3></div><div class="case-status"><span class="dt"></span>Reported</div></div>
-        <div class="case-body"><div class="case-text"><p class="case-summary" data-field="summary">Separate changing ride volume from service health across 150,000 bookings to test whether supply failure follows peak demand.</p><p class="case-summary" data-field="finding">Demand swings around 9× through the day, while service failure stays comparatively flat.</p><div class="case-tags"><span class="case-tag">Python</span><span class="case-tag">SQL</span><span class="case-tag">Time series</span></div><span class="case-view-link">Open full case study →</span></div><div><div class="case-stat">9×</div><div class="case-stat-label">demand swing, hour to hour</div><div class="case-visual" style="margin-top:14px;"><svg class="case-line" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,76 20,81 40,74 60,64 80,42 100,21 120,38 140,47 160,32 180,17 200,52" fill="none" stroke="var(--fg)" stroke-width="2"/></svg></div></div></div>
-      </a>
-      <a href="projects/interior-lead-funnel/" class="case-card spotlight-card reveal" data-cursor-text="View report">
-        <div class="case-top"><div><div class="case-id mono">CASE NO. 006 · Oct '26</div><h3 class="case-title">Interior Lead Funnel Leak Detector</h3></div><div class="case-status"><span class="dt"></span>Synthetic data</div></div>
-        <div class="case-body"><div class="case-text"><p class="case-summary" data-field="summary">A source-level funnel scorecard for 192 fictional enquiries, tracking response speed, consultations, wins and follow-up priorities.</p><p class="case-summary" data-field="finding">A 4× sample win-rate spread helps prioritize where to investigate the funnel.</p><div class="case-tags"><span class="case-tag">SQL</span><span class="case-tag">Python</span><span class="case-tag">Funnel analysis</span></div><span class="case-view-link">Open full case study →</span></div><div><div class="case-stat">4×</div><div class="case-stat-label">sample win-rate spread</div><div class="case-visual" style="margin-top:14px;"><div class="case-bars" aria-hidden="true"><span style="height:95%" class="hi"></span><span style="height:72%"></span><span style="height:48%"></span><span style="height:30%"></span><span style="height:18%"></span></div></div></div></div>
-      </a>
-      <a href="projects/turbine-maintenance-copilot/" class="case-card spotlight-card reveal" data-cursor-text="View report">
-        <div class="case-top"><div><div class="case-id mono">CASE NO. 007 · Engineering AI</div><h3 class="case-title">Turbine Maintenance Intelligence Copilot</h3></div><div class="case-status"><span class="dt"></span>Prototype</div></div>
-        <div class="case-body"><div class="case-text"><p class="case-summary" data-field="summary">Evidence-grounded decision support checks telemetry quality, flags rolling anomalies, retrieves maintenance evidence and returns bounded recommendations.</p><p class="case-summary" data-field="finding">The synthetic evaluation covers 144 telemetry rows, with review triggers and evidence IDs kept visible.</p><div class="case-tags"><span class="case-tag">Python</span><span class="case-tag">Anomaly detection</span><span class="case-tag">FastAPI</span></div><span class="case-view-link">Open full case study →</span></div><div><div class="case-stat">144</div><div class="case-stat-label">synthetic telemetry rows evaluated</div><div class="case-visual" style="margin-top:14px;"><div class="project-mini-signal"><span class="mono">SYNTHETIC TELEMETRY</span><svg viewBox="0 0 200 72" aria-hidden="true"><path d="M0 50 C25 47 36 54 56 49 S88 45 103 47 S130 42 146 34 S171 38 200 15" fill="none" stroke="var(--fg-faint)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0 52 C27 55 38 47 59 53 S91 40 108 46 S135 44 150 39 S177 30 200 27" fill="none" stroke="var(--fg)" stroke-width="2.2"/></svg><span class="mono">TREND → REVIEW</span></div></div></div></div>
-      </a>
-      <a href="projects/truestack-ai-assistant/" class="case-card spotlight-card reveal" data-cursor-text="View report">
-        <div class="case-top"><div><div class="case-id mono">CASE NO. 009 · Oct '26</div><h3 class="case-title">TrueStack — Student Services AI Assistant</h3></div><div class="case-status"><span class="dt"></span>Hackathon prototype</div></div>
-        <div class="case-body"><div class="case-text"><p class="case-summary" data-field="summary">A local-first assistant routes policy questions to cited documents and student-specific requests to deterministic, access-checked tools.</p><p class="case-summary" data-field="finding">One LangGraph workflow connects FastAPI, retrieval, SQLite-backed tools, response validation and audit traces.</p><div class="case-tags"><span class="case-tag">Python</span><span class="case-tag">FastAPI</span><span class="case-tag">LangGraph</span><span class="case-tag">RAG</span></div><span class="case-view-link">Open full case study →</span></div><div><div class="case-stat">3</div><div class="case-stat-label">people on the hackathon team</div><div class="case-visual" style="margin-top:14px;"><div class="project-mini-graph"><span class="mono">REQUEST / ROUTED WORKFLOW</span><div class="mini-graph-route"><i>QUESTION</i><b>→</b><i>LANGGRAPH</i><b>→</b><i>TOOLS</i></div><span class="mono">FASTAPI · AUDIT TRACE</span></div></div></div></div>
-      </a>
-    </div>
-    <div class="work-index-cta reveal"><div><span class="mono">THE FULL ARCHIVE · 9 PROJECTS</span><p>Explore work across data, software, product thinking, and applied AI.</p></div><a class="btn btn-primary" href="projects/" data-transition>Explore all projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </div>
-</section>
-
-<!-- ============ 04 · TOOLKIT ============ -->
-<section id="toolkit" class="section">
-  <div class="inner">
-    <h2 class="section-label reveal">
-      <span class="mono tag-num">FILE / 04</span><span class="label-rule"></span>
-      <span class="mono label-text">Skills</span>
-    </h2>
-    <div class="skills-grid">
-      <div class="skill-card spotlight-card reveal">
-        <div class="skill-head"><span class="skill-idx mono">01</span><h3 class="skill-title">Data &amp; Modeling</h3></div>
-        <div class="skill-chip-list">
-          <div class="skill-chip">Python</div><div class="skill-chip">SQL</div><div class="skill-chip">pandas</div>
-          <div class="skill-chip">MySQL</div><div class="skill-chip">scikit-learn</div><div class="skill-chip">Statistics &amp; ML</div>
-          <div class="skill-chip">Time-series Analysis</div><div class="skill-chip">Anomaly Detection</div>
-        </div>
-      </div>
-      <div class="skill-card spotlight-card reveal">
-        <div class="skill-head"><span class="skill-idx mono">02</span><h3 class="skill-title">Software &amp; AI Systems</h3></div>
-        <div class="skill-chip-list">
-          <div class="skill-chip">FastAPI</div><div class="skill-chip">Django</div><div class="skill-chip">REST APIs</div>
-          <div class="skill-chip">LangGraph</div><div class="skill-chip">RAG</div><div class="skill-chip">SQLite</div><div class="skill-chip">Docker</div><div class="skill-chip">Git / GitHub</div>
-        </div>
-      </div>
-      <div class="skill-card spotlight-card reveal">
-        <div class="skill-head"><span class="skill-idx mono">03</span><h3 class="skill-title">Product &amp; Delivery</h3></div>
-        <div class="skill-chip-list">
-          <div class="skill-chip">Product Thinking</div><div class="skill-chip">User Research</div><div class="skill-chip">Figma</div>
-          <div class="skill-chip">Power BI</div><div class="skill-chip">Looker Studio</div><div class="skill-chip">Advanced Excel</div>
-          <div class="skill-chip">Case Analysis</div><div class="skill-chip">Stakeholder Communication</div>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="recognition-heading reveal">Recognition</h3>
-    <div class="cred-list">
-      <div class="cred-card spotlight-card reveal">
-        <div class="cred-label">Dell Aspire Scholar 2023</div>
-        <div class="cred-detail">Selected among top national scholars — Michael &amp; Susan Dell Foundation</div>
-      </div>
-      <div class="cred-card spotlight-card reveal">
-        <div class="cred-label">NCC 'A' Certificate</div>
-        <div class="cred-detail">Represented Delhi cadets nationally; met the Hon'ble PM at Red Fort</div>
-      </div>
-      <div class="cred-card spotlight-card reveal">
-        <div class="cred-label">House Captain</div>
-        <div class="cred-detail">Led Fraternity team to multiple gold medals in inter-house competitions</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 05 · CONTACT ============ -->
-<section id="contact" class="section contact-section">
-  <div class="inner">
-    <div class="reveal" style="text-align:center;">
-      <div class="section-label" style="justify-content:center;">
-        <span class="mono tag-num">FILE / 05</span><span class="label-rule" style="max-width:60px;"></span>
-        <span class="mono label-text">Open A New Case</span><span class="label-rule" style="max-width:60px;"></span>
-      </div>
-      <h2 class="contact-h2">Have a dataset<br>worth looking into?</h2>
-      <p class="contact-p">I'm open to opportunities across data analytics, data science, product, software development, and applied AI—especially where analysis and practical problem-solving meet.</p>
-      <div class="contact-links" role="group" aria-label="Contact and professional links">
-        <a class="clink" href="mailto:shubham1sure@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>Email: shubham1sure@gmail.com
-        </a>
-        <a class="clink" href="https://www.linkedin.com/in/shubham-kumar-diff/" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn
-        </a>
-        <a class="clink" href="https://github.com/Nothing0g" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub
-        </a>
-        <a class="clink" href="tel:+917836878701"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91-7836878701</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="block" id="work"><div class="heading"><div class="work-title"><h2>Work</h2><button id="layout" aria-label="Switch to list view" title="Switch to list view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h1M9 5h11M4 12h1M9 12h11M4 19h1M9 19h11"/></svg></button></div><a class="all" href="projects/index.html"><svg aria-hidden="true" class="grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All projects (9)</a></div>
+<div class="choices" role="group" aria-label="Browse work"><button aria-pressed="true" data-type="featured">Featured</button><button data-type="analytics" aria-pressed="false">Data &amp; analytics</button><button data-type="product-design" aria-pressed="false">Product &amp; design</button><button data-type="engineering-ai" aria-pressed="false">Engineering AI</button></div><div class="gallery"><a class="tile" data-kind="analytics" data-featured href="projects/uber-ride-demand/index.html"><div class="picture"><div class="art a0"></div></div><div class="metadata">Python · Time series · Operations</div><h3>Uber Ride Demand Analytics</h3><p>Demand varied ninefold across the day. Why did the share of failed bookings barely change?</p></a><a class="tile" data-kind="analytics" data-featured href="projects/interior-lead-funnel/index.html"><div class="picture"><div class="art a1"></div></div><div class="metadata">SQL · Python · Funnel analysis</div><h3>Interior Lead Funnel Leak Detector</h3><p>I traced 192 simulated enquiries from first response to sale and flagged 66 for follow-up.</p></a><a class="tile" data-kind="engineering-ai" data-featured href="projects/turbine-maintenance-copilot/index.html"><div class="picture"><div class="art a2"></div></div><div class="metadata">Python · Anomaly detection · FastAPI</div><h3>Turbine Maintenance Intelligence Copilot</h3><p>A prototype that checks sensor readings and finds the maintenance records behind each alert.</p></a><a class="tile" data-kind="engineering-ai" data-featured href="projects/truestack-ai-assistant/index.html"><div class="picture"><div class="art a3"></div></div><div class="metadata">FastAPI · LangGraph · RAG</div><h3>TrueStack — Student Services AI Assistant</h3><p>I led a team of three building an assistant that looks up university policies and checks attendance.</p></a><a class="tile" data-kind="analytics" hidden href="projects/hr-employee-attrition/index.html"><div class="picture"><div class="art a4"></div></div><div class="metadata">Python · scikit-learn · Classification</div><h3>HR Employee Attrition Analysis</h3><p>Explore employee attrition drivers and compare models with a focus on identifying leavers—not accuracy alone.</p></a><a class="tile" data-kind="product-design" hidden href="projects/cultfit-user-behavior/index.html"><div class="picture"><div class="art a5"></div></div><div class="metadata">Survey research · Customer insight · Thunkable</div><h3>User Behavior Analytics — CultFit</h3><p>Survey research that surfaced motivation as a core barrier to fitness-app use, followed by a competition-led MVP concept.</p></a><a class="tile" data-kind="product-design" hidden href="projects/posha-battery-door/index.html"><div class="picture"><div class="art a6"></div></div><div class="metadata">Fusion 360 · FEA · DFM</div><h3>POSHA Battery Door Latching Mechanism</h3><p>A three-part wedge-driven latch concept selected through tolerance, fatigue, assembly-risk, and strength trade-offs.</p></a><a class="tile" data-kind="analytics" hidden href="projects/loan-approval/index.html"><div class="picture"><div class="art a7"></div></div><div class="metadata">Python · Logistic regression · Risk analysis</div><h3>Loan Approval Analysis</h3><p>An interpretable logistic-regression baseline that examines associations while making class imbalance and fairness limits explicit.</p></a><a class="tile" data-kind="engineering-ai" hidden href="projects/pid-engineering-document-intelligence/index.html"><div class="picture"><div class="art a8"></div></div><div class="metadata">Document AI · Graph modeling · Revision diff</div><h3>P&amp;ID Engineering-Document Intelligence</h3><p>Turn a drawing into a traceable engineering graph: extract typed entities, compare revisions, validate connections, and answer narrow questions with source evidence.</p></a></div></section>
+<section class="block split" id="experience"><h2>Experience</h2><div><details><summary><span><strong>NTPC Dadri</strong><span>Summer Trainee — Turbine Maintenance Department · Gautam Budh Nagar, UP</span></span><time>Jun '26 – Jul '26</time><svg aria-hidden="true" class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><ul><li>Analyzed operational and maintenance data across HP/LP turbine sections of a 2000 MW coal-based thermal plant to study performance patterns in steam turbine operation and stage-wise energy conversion</li><li>Evaluated condition-based vs. preventive maintenance protocols (lubrication systems, governing mechanisms, bearing inspection), identifying process gaps under departmental guidance</li><li>Synthesized findings into a 40-page technical report, cross-referencing verified plant data with P&amp;ID references to support maintenance decision-making</li></ul></details><details><summary><span><strong>CrackNonTech</strong><span>Analyst Fellowship · Delhi</span></span><time>May '26 – Jul '26</time><svg aria-hidden="true" class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><ul><li>Solved guesstimates and live business cases across profitability, market-entry, and industry analysis under time pressure.</li><li>Presented data-driven recommendations via stakeholder-ready decks, tuning depth from technical detail to executive summary.</li><li>Applied SQL and Python to real business datasets, converting raw data into decision-ready recommendations for non-technical stakeholders.</li></ul></details><details><summary><span><strong>DRDO – SSPL</strong><span>Research Intern · Delhi</span></span><time>Dec '25 – Jan '26</time><svg aria-hidden="true" class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><ul><li>Analyzed Pulse Tube Refrigerator (PTR) and Dilution Refrigeration thermodynamic cycles for ultra-low-temperature defense electronics applications.</li><li>Examined cryogenic system schematics and cooling parameters for precision sensing components operating below 4K.</li><li>Co-authored a group technical report under senior SSPL scientists in a structured, peer-reviewed framework.</li></ul></details><details><summary><span><strong>Engineers India Limited (EIL)</strong><span>Plant Design Intern · Gurugram</span></span><time>Jun '25 – Jul '25</time><svg aria-hidden="true" class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><ul><li>Created plant layout and piping drawings in AutoCAD for live government infrastructure projects, incorporating senior engineers' design feedback.</li><li>Worked with ASME/IS piping standards, GD&amp;T principles, and CAESAR II pipe-stress analysis to evaluate fabrication readiness.</li><li>Automated a recurring Excel reporting workflow for spend data and received an 'Excellent' final performance rating.</li></ul></details></div></section>
+<section class="block split" id="about"><h2>About me</h2>
+<div class="bio"><p>At NTPC Dadri, I studied how engineers maintain steam turbines. In a separate project, I built a prototype that pairs unusual sensor readings with maintenance records so an engineer can review them together.</p>
+<p>I'm studying mechanical engineering at Delhi Technological University. My work ranges from machine learning baselines and dashboards to a Django IPO application, a fitness challenge prototype for CultFit and a student services assistant.</p>
+<p>I like building tools that let people check the evidence for themselves. That means showing the data behind a chart, the source of a policy or the limits of a model.</p>
+<div class="education"><div class="where"><svg aria-hidden="true" class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg> New Delhi, India <span>/</span> <time id="clock">IST</time></div><br><strong>B.Tech in Mechanical Engineering</strong><span>Delhi Technological University · Aug 2023 – May 2027</span></div></div></section>
+<section class="block split" id="skills"><h2>Skills</h2><div class="lines"><div><h3>Data &amp; Modeling</h3><p>Python, SQL, pandas, MySQL, scikit-learn, Statistics &amp; ML, Time-series Analysis, Anomaly Detection</p></div><div><h3>Software &amp; AI Systems</h3><p>FastAPI, Django, REST APIs, LangGraph, RAG, SQLite, Docker, Git / GitHub</p></div><div><h3>Product &amp; Delivery</h3><p>Product Thinking, User Research, Figma, Power BI, Looker Studio, Advanced Excel, Case Analysis, Stakeholder Communication</p></div><div><h3>Engineering</h3><p>AutoCAD, Fusion 360, CAESAR II</p></div></div></section>
+<section class="block split"><h2>Recognition</h2><div class="lines"><div><h3>Dell Aspire Scholar 2023</h3><p>Selected among top national scholars — Michael &amp; Susan Dell Foundation</p></div><div><h3>NCC 'A' Certificate</h3><p>Represented Delhi cadets nationally; met the Hon'ble PM at Red Fort</p></div><div><h3>House Captain</h3><p>Led Fraternity team to multiple gold medals in inter-house competitions</p></div></div></section>
 </main>
+<footer id="contact"><div class="wrap">
+<h2>Get in touch<span>.</span></h2>
+<p>I'm open to roles in data analytics, data science, product, software development and applied AI.</p>
+<div class="address"><a href="mailto:shubham1sure@gmail.com">shubham1sure@gmail.com</a> <button data-copy="shubham1sure@gmail.com" aria-label="Copy email"><svg aria-hidden="true" class="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button></div>
+<div class="address phone"><a href="tel:+917836878701">+91-7836878701</a><button data-copy="+917836878701" aria-label="Copy phone number"><svg aria-hidden="true" class="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button></div>
+<div class="social"><a href="https://github.com/Nothing0g" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>GitHub</a><a href="https://www.linkedin.com/in/shubham-kumar-diff/" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a><a href="mailto:shubham1sure@gmail.com"><svg aria-hidden="true" class="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a></div>
+<div class="end"><span>© Shubham Kumar</span><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></div></div></footer>
+<dialog id="search" aria-label="Search portfolio"><div class="query"><svg aria-hidden="true" class="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input type="search" placeholder="Find a project or section" aria-label="Search portfolio"><button aria-label="Close search"><svg aria-hidden="true" class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div class="results"><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="projects/uber-ride-demand/index.html" data-find="uber ride demand analytics supply failure operations time series python sql 150000">Uber Ride Demand Analytics</a><a href="projects/hr-employee-attrition/index.html" data-find="employee attrition HR analysis classification machine learning overtime recall dashboard python scikit-learn">HR Employee Attrition Analysis</a><a href="projects/cultfit-user-behavior/index.html" data-find="CultFit user behavior survey customer insight college students motivation Thunkable MVP fitness product">User Behavior Analytics — CultFit</a><a href="projects/posha-battery-door/index.html" data-find="POSHA battery door latch mechanism mechanical design fusion 360 FEA tolerance DFM">POSHA Battery Door Latching Mechanism</a><a href="projects/loan-approval/index.html" data-find="loan approval analysis logistic regression risk baseline public data python fairness">Loan Approval Analysis</a><a href="projects/interior-lead-funnel/index.html" data-find="interior lead funnel leak detector business analysis conversion response SLA SQL python power bi synthetic">Interior Lead Funnel Leak Detector</a><a href="projects/turbine-maintenance-copilot/index.html" data-find="turbine maintenance copilot telemetry anomaly detection python fastapi evidence retrieval synthetic">Turbine Maintenance Intelligence Copilot</a><a href="projects/pid-engineering-document-intelligence/index.html" data-find="pid engineering document intelligence drawing revision graph extraction validation python evidence">P&amp;ID Engineering-Document Intelligence</a><a href="projects/truestack-ai-assistant/index.html" data-find="truestack HCLTech AI hackathon student services assistant team lead backend integration FastAPI LangGraph RAG SQLite citations privacy software">TrueStack — Student Services AI Assistant</a><p hidden>No matches. Try another keyword.</p></div></dialog>
+<!-- Portfolio navigation -->
+<div class="travel" data-context="home" role="navigation" aria-label="Portfolio navigation">
+<div class="travel-bar">
+<a class="travel-link" aria-label="Home" href="#top" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.4 12 3l8.5 7.4v9.1A1.5 1.5 0 0 1 19 21h-4.3v-7H9.3v7H5a1.5 1.5 0 0 1-1.5-1.5Z"/></svg><span class="travel-tip" aria-hidden="true">Home</span></a>
+<a class="travel-link" aria-label="Work" href="#work"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg><span class="travel-tip" aria-hidden="true">Work</span></a>
+<a class="travel-link" aria-label="All projects" href="projects/index.html"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="travel-tip" aria-hidden="true">All projects</span></a>
 
-<!-- ============ FOOTER — giant wordmark ============ -->
-<footer class="site-footer">
-  <div class="footer-top inner">
-    <div class="footer-icons">
-      <button class="footer-icon" data-copy="shubham1sure@gmail.com" aria-label="Copy email" data-cursor-text="Copy email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
-      </button>
-      <a class="footer-icon" href="https://www.linkedin.com/in/shubham-kumar-diff/" aria-label="LinkedIn" data-cursor-text="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-      </a>
-      <a class="footer-icon" href="https://github.com/Nothing0g" aria-label="GitHub" data-cursor-text="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
-    </div>
-    <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="#about">Profile</a><a href="#experience">Case log</a><a href="projects/" data-transition>All projects</a><a href="#cases">Featured work</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
-    </nav>
-  </div>
-  <div class="footer-bottom inner">
-    <span>© 2026 Shubham Kumar. All rights reserved.</span>
-    <span>Built by hand, no template · <a href="privacy.html">Privacy</a></span>
-  </div>
-</footer>
+<button class="travel-toggle" type="button" aria-label="Jump to project" aria-controls="project-picker" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 14.5 5.5-5.5 5.5 5.5"/></svg><span class="travel-tip" aria-hidden="true">Jump to project</span></button>
 
-<!-- ============ CASE STUDY MODAL — dark report card ============ -->
-<div class="modal-overlay" id="modalOverlay" aria-hidden="true" inert>
-  <div class="modal-content" id="modalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1">
-    <button class="modal-close" id="modalClose" type="button" aria-label="Close project preview">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-    <div class="modal-body">
-      <div class="modal-top">
-        <div class="modal-id mono" id="modalId"></div>
-        <span class="modal-status" id="modalStatus">Resolved</span>
-      </div>
-      <h3 class="modal-title" id="modalTitle"></h3>
-      <p class="modal-desc" id="modalDesc"></p>
-
-      <div class="report-chart-card" id="modalChartCard">
-        <div class="report-legend" id="modalLegend"></div>
-        <svg class="report-chart" id="modalChartSvg" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
-      </div>
-
-      <div class="report-stats" id="modalStats"></div>
-      <div class="report-rows" id="modalRows"></div>
-      <p class="report-note" id="modalNote"></p>
-
-      <div class="modal-highlight" id="modalHighlight"></div>
-      <div class="modal-tags" id="modalTags"></div>
-      <a class="modal-repo-link" id="modalRepoLink" href="#" target="_blank" rel="noopener" hidden>Open project repository ↗</a>
-    </div>
-  </div>
+<a class="travel-link" aria-label="Experience" href="#experience"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M3.5 10a9 9 0 1 1 .6 6M12 7v5l3 2"/></svg><span class="travel-tip" aria-hidden="true">Experience</span></a>
+<a class="travel-link" aria-label="About" href="#about"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg><span class="travel-tip" aria-hidden="true">About</span></a>
+<a class="travel-link" aria-label="Contact" href="#contact"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span class="travel-tip" aria-hidden="true">Contact</span></a>
+<button type="button" class="travel-search" aria-label="Search portfolio" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5"/></svg><span class="travel-tip" aria-hidden="true">Search</span></button>
 </div>
-
-<!-- ============ COMMAND PALETTE ============ -->
-<div class="cmdk-overlay" id="cmdkOverlay" aria-hidden="true" inert>
-  <div class="cmdk-box" role="dialog" aria-modal="true" aria-labelledby="cmdkTitle" tabindex="-1">
-      <h2 id="cmdkTitle" class="sr-only">Search the portfolio</h2>
-    <div class="cmdk-input-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Type a command or search…" aria-label="Search portfolio commands and projects" aria-controls="cmdkList" autocomplete="off">
-      <span class="cmdk-esc">ESC</span>
-    </div>
-    <div class="cmdk-list" id="cmdkList"></div>
-  </div>
+<div id="project-picker" hidden data-lenis-prevent><div>Jump to project</div><a href="projects/uber-ride-demand/index.html"><span>01</span>Uber ride demand</a>
+<a href="projects/interior-lead-funnel/index.html"><span>02</span>Lead conversion</a>
+<a href="projects/turbine-maintenance-copilot/index.html"><span>03</span>Turbine maintenance</a>
+<a href="projects/truestack-ai-assistant/index.html"><span>04</span>TrueStack</a>
+<a href="projects/hr-employee-attrition/index.html"><span>05</span>Employee attrition</a>
+<a href="projects/cultfit-user-behavior/index.html"><span>06</span>CultFit research</a>
+<a href="projects/posha-battery-door/index.html"><span>07</span>POSHA battery latch</a>
+<a href="projects/loan-approval/index.html"><span>08</span>Loan approvals</a>
+<a href="projects/pid-engineering-document-intelligence/index.html"><span>09</span>P&amp;ID revision analysis</a></div>
 </div>
-
-
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
-</button>
-
-<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite" aria-relevant="additions text"></div>
-
-<script src="script.js?v=reliability-a11y-20261027"></script>
-</body>
-</html>
+<!-- End navigation -->
+<div id="notice" role="status"></div></body></html>

@@ -1,0 +1,22 @@
+body.case::before{display:none}
+html:root{--report-font-sans:Inter,Arial,sans-serif;--report-font-mono:Inter,Arial,sans-serif;--report-bg:var(--paper);--report-ink:var(--ink);--report-muted:var(--muted);--report-line:var(--line);--report-surface:var(--soft);--report-yellow:#ffad58;--report-coral:#ff7043;--report-cyan:#60a5ef;--report-green:#63cf9b}
+.case .meta,.case .mono{font-family:inherit}
+.case .report-section-inner.reveal{opacity:1;transform:none}
+.case .report-section{width:100%;padding:64px 0;scroll-margin:0}
+.case .report-section-inner{max-width:100%;width:100%}
+.case .study .metric-card,.case .study .insight-card,.case .study .method-card{background:none;border:none;border-top:1px solid var(--line);border-radius:0;padding:22px 0;box-shadow:none;transform:none}
+.case .study .metric-label,.case .study .metric-context,.case .study .chart-question,.case .study .chart-tag,.case .study .control-summary{font:400 .9375rem/1.5 Inter,sans-serif;text-transform:none;letter-spacing:-.02em}
+.case .study .metric-value{margin:8px 0 14px;font-weight:550}
+.case .study .metric-grid,.case .study .insight-grid,.case .study .method-grid{gap:32px}
+.case .study .insight-card h3,.case .study .method-card h3{font-size:1.3rem;letter-spacing:-.04em;line-height:1.25}
+.case .study .insight-card p,.case .study .method-card p,.case .study li,.case .study .section-heading p,.case .study .recommendation p{font-size:1rem;line-height:1.6}
+.case .study .section-heading{margin:0 0 36px;gap:45px}
+.case .study .section-heading h2,.case .study .recommendation h2{font-size:clamp(1.75rem,3vw,2.65rem);line-height:1.12;letter-spacing:-.052em;font-weight:580}
+.case .study .chart-card,.case .study .recommendation{border:0;border-radius:20px;background:var(--soft);padding:28px;color:var(--ink);box-shadow:none}
+.case .study .recommendation :is(h2,p,li,span){color:var(--ink)}
+.case .study .chart-card{background:var(--paper);border:1px solid var(--line)}
+.case .study .chart-card svg,.case .study figure svg,.case .study .posha-hero-schematic svg{width:100%;height:auto}
+.case .study .report-btn{border-radius:32px;font-size:.94rem}
+.case .study .report-btn svg,.case .study .spotlight-card:before{display:none}
+.case .study .segment-btn{display:inline-flex}
+.case .study .insight-grid,.case .study .method-grid,.case .study .metric-grid{align-items:start}

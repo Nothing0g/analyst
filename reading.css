@@ -1,0 +1,102 @@
+.case-intro,.next,.takeaway{display:grid;grid-template-columns:1fr 46%;gap:6%;align-items:center;padding:clamp(46px,6vw,88px) 0}
+.case-intro h1{font-size:clamp(2.9rem,5.1vw,4.8rem);letter-spacing:-.065em;font-weight:620;line-height:1.03;text-wrap:balance;margin:22px 0;overflow-wrap:break-word}
+.crumb,.category,.next span{font-size:.9375rem}.category{margin-left:10px;color:var(--muted)}
+.crumb:hover,.chapters a:hover,.next:hover h2{color:var(--hover)}
+.case-intro p,.takeaway p{font-size:clamp(1.1rem,1.4vw,1.3rem);letter-spacing:-.025em;line-height:1.5;color:var(--muted)}
+.source,.chapters{display:flex;flex-wrap:wrap;font-weight:500;font-size:.93rem;gap:12px 24px;align-items:center}
+.source{margin-top:28px}
+.source a:first-child{padding:12px 20px;background:var(--ink);color:var(--paper);border-radius:32px}
+.source a:first-child:hover{opacity:.8}.source a+a:hover{text-decoration:underline}
+.chapters{border-block:1px solid var(--line);padding:20px 0;gap:14px 32px}
+.case-intro .picture{aspect-ratio:1.54;border-radius:20px}
+.a4,.a5,.a6,.a7,.a8{background-image:url(assets/editions.jpg);background-size:202% 338%;aspect-ratio:1.68}
+.a5{background-position:100% 0}.a6{background-position:0 50.5%}.a7{background-position:100% 50.5%}.a8{background-position:0 99%}
+.case-intro .picture:has(.a4,.a5,.a6,.a7,.a8){aspect-ratio:1.7}
+.takeaway h2,.next h2{font-size:clamp(2rem,3.3vw,3.3rem);font-weight:580;letter-spacing:-.052em;line-height:1.1}
+.case .study :is(.section-heading,.recommendation) h2{max-width:25ch;text-wrap:balance}
+.next{grid-template-columns:1fr 26%;border-top:1px solid var(--line)}
+.next span{display:block;margin-bottom:12px}
+.case header{z-index:20}
+.case .study svg:not([width]):not([height]){width:100%;height:auto}
+.case .study .chart-wrap svg{max-width:100%}
+.case .study button svg{width:18px;height:18px}
+.case .study .chart-card *{min-width:0}
+.case .study .report-section{position:static}
+.case .study .metric-card,.case .study .insight-card,.case .study .method-card{overflow-wrap:anywhere}
+@media(max-width:800px){
+.case-intro,.takeaway{grid-template-columns:1fr;gap:28px;padding:36px 0}
+.case .study .report-section{padding:40px 0}
+.case .study .chart-card,.case .study .recommendation{padding:18px}
+.case .study .metric-grid,.case .study .insight-grid,.case .study .method-grid{gap:16px}
+.chapters{gap:14px 18px;font-size:.875rem}
+.next h2{font-size:1.7rem}.source{gap:16px}.case-intro .picture{max-width:550px}
+.case .study .section-heading h2{margin-bottom:14px}.case .study .chart-card-header{flex-wrap:wrap}
+}
+@media(max-width:600px){.case .study .metric-card{grid-column:span 6}.case .study .metric-value{font-size:1.6rem}.case .study .metric-label,.case .study .metric-context{font-size:.875rem}.case .study .metric-card{padding:14px 0}.case-intro h1{font-size:clamp(2.5rem,11vw,3.5rem)}.next{grid-template-columns:1fr}.next .picture{display:none}}
+.case .study :is(.true-route-tab,.segment-btn,.control-label,.chart-legend,.chart-tag,.filter-field,.filter-reset){font-size:.875rem;letter-spacing:-.015em}
+.case .study :is(.true-arch-node,.true-route-readout,.case-flow,.posha-step,.posha-bom,.posha-decision) p{font-size:1rem}
+.case .study :is(.true-arch-node,.case-flow article,.posha-step,.true-route-readout,.true-route-tab){border-radius:14px}
+.case .study .segment-btn{padding:8px 14px}
+.case .study .chart-wrap{min-height:0}
+.case .study .chart-card .chart-tag{font-size:.8rem}
+.case .study .true-arch-node strong{font-size:1.05rem}
+@media(max-width:600px){.case .study .source a{font-size:.87rem}.case .study .control-group{flex-wrap:wrap}}
+
+.case .study .recommendation :is(strong,b,a,em,small){color:var(--ink);font-size:inherit;letter-spacing:inherit}
+.case .study :is(p,li,td,th) strong,.chart-tooltip strong{font:inherit;font-weight:650;letter-spacing:inherit}
+.case .study .recommendation li{border-color:var(--line)}
+.case .study{--report-faint:var(--muted);--report-yellow:#af5700;--report-coral:#ce482a;--report-green:#00846d}
+[data-theme=dark] .case .study{--report-yellow:#efba78;--report-coral:#efa08c;--report-green:#71c9b5}
+.case .study .chart-wrap{height:auto;min-height:0;width:100%;overflow:visible}
+.case .study .chart-card{min-width:0;padding:clamp(14px,2vw,28px)}
+.case .study .chart-card-header{align-items:flex-start;flex-wrap:wrap;gap:12px}
+.case .study .chart-card h3{font-size:1.17rem;letter-spacing:-.035em;line-height:1.3}
+.case .study .axis-label{font:12px Inter,Arial,sans-serif;letter-spacing:-.02em;fill:var(--muted)}
+.case .study .plot-bars{padding:0;margin:22px 0 8px;display:grid;gap:16px;list-style:none}
+.case .study .plot-bars li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;color:var(--ink);font-size:.94rem;margin:0;max-width:none;font-variant-numeric:tabular-nums}
+.plot-bars li div{grid-column:1/-1;background:var(--soft);border-radius:8px;height:12px}
+.plot-bars i{display:block;height:100%;border-radius:inherit;background:var(--orange);transform-origin:left}
+.plot-bars .green{background:var(--report-green)}.plot-bars .coral{background:var(--report-coral)}
+.plot-bars li:hover i{filter:brightness(1.14);scale:1 1.18}
+.plot-scale{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--muted)}
+.case .study .segmented-control{flex-wrap:wrap;max-width:100%;gap:4px}
+.case .study .segment-btn{padding:8px 12px;white-space:normal;line-height:1.25}
+.case .study .segment-btn.active,.case .study .true-route-tab[aria-pressed=true]{background:var(--selected-bg,var(--ink));color:var(--selected-fg,var(--paper))}
+.case .study .filter-field select{width:100%;max-width:100%;font-size:1rem;background-color:var(--paper);color:var(--ink)}
+.case .study .chart-point:is(:hover,:focus){fill:var(--orange);r:5px}
+.case .study .table-wrap{overflow-x:auto}
+.case .study .method-card a{color:var(--hover);overflow-wrap:anywhere}
+@media(max-width:1100px){.case .study .chart-grid>.chart-card{grid-column:1/-1}.case .study .chart-wrap:has(svg){max-width:720px;margin-inline:auto}}
+@media(max-width:620px){.case .study .filter-bar,.case .study .dashboard-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.case .study .control-group{display:grid;grid-template-columns:minmax(0,1fr)}.case .study .segment-btn{flex:1}.case .study .chart-card{overflow:visible}.case .study .chart-grid{gap:24px}}
+
+
+.case .study :is(.report-status,.rate-pill.high,.true-arch-arrow,.true-lane-title,.filter-field label,.filter-bar p,.loan-axis,.loan-result-caption){color:var(--ink);font-size:.875rem;letter-spacing:0}
+.case .study .posha-hero-schematic text{fill:var(--ink)}
+.case .study .loan-balance{height:230px;padding-top:28px}
+.case .study .loan-bar{background:var(--orange);border-radius:8px 8px 0 0}
+.case .study .loan-bar.approved{background:var(--report-green)}
+.case .study .loan-bar span{color:var(--ink);background:var(--paper);padding:2px 6px;font-size:.9375rem;border-radius:5px;bottom:calc(100% + 3px)}
+.case .study .loan-disclaimer strong,.case .study .evidence-strip strong{font-size:1rem;letter-spacing:-.02em}
+.case .study .loan-disclaimer,.case .study .loan-matrix-card p,.case .study .loan-signal-card p{font-size:1rem}
+.case .study .chart-grid:has(#roleChart) .chart-card:has(#roleChart) {grid-column:6/-1;grid-row:1/3}
+@media(min-width:1101px){
+.case .study .chart-grid:has(#roleChart) .chart-card:is(:has(#overtimeChart),:has(#tenureChart)){grid-column:1/6}
+.case .study .chart-grid:has(#roleChart) .chart-card:has(#modelChart){grid-column:1/-1}
+.case .study #roleChart .plot-bars{gap:24px}
+}
+@media(max-width:1100px){.case .study .chart-grid:has(#roleChart) .chart-card:has(#roleChart){grid-column:1/-1;grid-row:auto}}
+@media(prefers-reduced-motion:no-preference){.loan-bar{transform-origin:bottom;animation:verticalBar .6s ease-out backwards}@keyframes verticalBar{from{transform:scaleY(.1)}}}
+
+
+/* Put the job title above its three measurements on narrow screens. */
+@media(max-width:560px){
+ .case .study .segment-table{min-width:0;width:100%;display:block}
+ .case .study .segment-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .case .study .segment-table tbody{display:block}
+ .case .study .segment-table tbody tr{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:baseline;gap:8px 4px;padding:14px 10px}
+ .case .study .segment-table tbody tr+tr{border-top:1px solid var(--line)}
+ .case .study .segment-table td{padding:0;border:0;text-align:left;line-height:1.35;font-size:14px;font-variant-numeric:tabular-nums}
+ .case .study .segment-table td:first-child{grid-column:1/-1;font-weight:600}
+ .case .study .segment-table td+td:before{content:attr(data-label);display:block;font-size:12px;margin-bottom:4px;color:var(--muted)}
+ .case .study .segment-table .rate-pill{font-size:13px;padding:2px 4px}
+}

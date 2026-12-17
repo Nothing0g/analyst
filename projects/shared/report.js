@@ -52,13 +52,13 @@
         const tip = chartTooltip(); tip.style.left = `${Math.min(event.clientX + 12, innerWidth - 250)}px`; tip.style.top = `${Math.min(event.clientY + 12, innerHeight - 80)}px`;
       });
       node.addEventListener('mouseleave', () => chartTooltip().classList.remove('show'));
-      node.addEventListener('focus', () => chartTooltip().classList.add('show'));
+      node.addEventListener('focus',()=>{const b=node.getBoundingClientRect(),tip=chartTooltip();tip.innerHTML=node.dataset.tip;tip.style.left=Math.max(5,Math.min(innerWidth-242,b.left))+'px';tip.style.top=Math.max(5,b.top-78)+'px';tip.classList.add('show')});
       node.addEventListener('blur', () => chartTooltip().classList.remove('show'));
     });
   }
 
   function lineChart(points, labels, options = {}) {
-    const width = 760, height = options.height || 300, left = 42, right = 18, top = 20, bottom = 34;
+    const width = Math.max(270,options.width||520), height = Math.min(300,width*.7), left = 57, right = 22, top = 20, bottom = 34;
     const plotW = width - left - right, plotH = height - top - bottom;
     const max = options.max ?? Math.max(...points);
     const min = options.min ?? Math.min(...points);
@@ -82,37 +82,16 @@
       s += `<circle cx="${cx}" cy="${cy}" r="3.2" class="chart-point has-tip" tabindex="0" data-tip="<strong>${esc(label)}</strong><br>${esc(options.valueLabel ? options.valueLabel(points[i]) : fmt(points[i]))}"/>`;
     });
     labels.forEach((label, i) => {
-      if (i === 0 || i === labels.length - 1 || (labels.length > 12 && i % 4 === 0) || (labels.length <= 12 && i % 2 === 0)) {
+      if (i === 0 || i === labels.length - 1 || (labels.length > 12 && (width<440 ? [6,12,18].includes(i) : i % 4 === 0)) || (labels.length <= 12 && i % 2 === 0)) {
         s += svgText(x(i), height - 10, label, 'axis-label', 'middle');
       }
     });
     return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(options.aria || 'Line chart')}">${s}</svg>`;
   }
 
-  function barChart(rows, options = {}) {
-    const width = 760, height = options.height || Math.max(250, rows.length * 32 + 50), left = options.left || 178, right = 46, top = 18, bottom = 22;
-    const plotW = width - left - right, plotH = height - top - bottom;
-    const max = options.max ?? Math.max(...rows.map((row) => row.value), 1);
-    const barH = Math.min(22, Math.max(12, (plotH / rows.length) * .62));
-    let s = '';
-    [0, .5, 1].forEach((ratio) => {
-      const xx = left + ratio * plotW;
-      s += `<line x1="${xx}" x2="${xx}" y1="${top}" y2="${height - bottom}" class="grid-line"/>`;
-      s += svgText(xx, height - 5, options.xFormat ? options.xFormat(max * ratio) : Math.round(max * ratio), 'axis-label', 'middle');
-    });
-    rows.forEach((row, i) => {
-      const yy = top + (i + .5) * (plotH / rows.length);
-      const w = Math.max(2, (row.value / max) * plotW);
-      const colorClass = row.tone === 'coral' ? 'coral' : row.tone === 'green' ? 'green' : '';
-      s += svgText(left - 10, yy + 4, row.label.length > 25 ? `${row.label.slice(0, 24)}…` : row.label, 'axis-label', 'end');
-      s += `<rect x="${left}" y="${yy - barH / 2}" width="${w}" height="${barH}" rx="3" class="bar ${colorClass} has-tip" tabindex="0" data-tip="<strong>${esc(row.label)}</strong><br>${esc(options.valueLabel ? options.valueLabel(row.value) : row.value)}"/>`;
-      if (options.showValues !== false) s += `<text x="${Math.min(width - 4, left + w + 8)}" y="${yy + 4}" class="bar-label">${esc(options.valueLabel ? options.valueLabel(row.value) : row.value)}</text>`;
-    });
-    return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(options.aria || 'Bar chart')}">${s}</svg>`;
-  }
-
+  const barChart=responsiveBars;
   function dualLineChart(primary, secondary, labels, options = {}) {
-    const width = 760, height = options.height || 300, left = 42, right = 18, top = 20, bottom = 34;
+    const width = Math.max(270,options.width||520), height = Math.min(300,width*.7), left = 57, right = 22, top = 20, bottom = 34;
     const plotW = width - left - right, plotH = height - top - bottom;
     const x = (i) => left + (i / Math.max(1, labels.length - 1)) * plotW;
     const y = (value) => top + (1 - value / 100) * plotH;
@@ -123,12 +102,13 @@
     s += `<polyline points="${make(secondary)}" class="data-line highlight"/>`;
     primary.forEach((value, i) => { s += `<circle cx="${x(i)}" cy="${y(value)}" r="3" class="chart-point has-tip" tabindex="0" data-tip="<strong>${esc(labels[i])}</strong><br>Demand index: ${value}%"/>`; });
     secondary.forEach((value, i) => { s += `<circle cx="${x(i)}" cy="${y(value)}" r="3" fill="var(--report-coral)" stroke="var(--report-bg)" stroke-width="2" class="has-tip" tabindex="0" data-tip="<strong>${esc(labels[i])}</strong><br>Failure rate: ${value}%"/>`; });
-    labels.forEach((label, i) => { if (i === 0 || i === labels.length - 1 || i % 4 === 0) s += svgText(x(i), height - 10, label, 'axis-label', 'middle'); });
+    labels.forEach((label, i) => { if (i === 0 || i === labels.length - 1 || (width<440 ? [6,12,18].includes(i) : i % 4 === 0)) s += svgText(x(i), height - 10, label, 'axis-label', 'middle'); });
     return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Demand index and supply failure rate by hour">${s}</svg>`;
   }
 
   function demandBandChart(points, labels, band, options = {}) {
-    const width = 760, height = options.height || 300, left = 42, right = 18, top = 20, bottom = 34;
+    options.width=$("#failureChart").clientWidth;
+    const width = Math.max(270,options.width||520), height = Math.min(300,width*.7), left = 57, right = 22, top = 20, bottom = 34;
     const plotW = width - left - right, plotH = height - top - bottom;
     const maxPoint = Math.max(...points, 1);
     const x = (i) => left + (i / Math.max(1, points.length - 1)) * plotW;
@@ -148,7 +128,7 @@
       const cx = x(point.hour), cy = yRate(point.value);
       s += `<circle cx="${cx}" cy="${cy}" r="4" fill="var(--report-coral)" stroke="var(--report-bg)" stroke-width="2" class="has-tip" tabindex="0" data-tip="<strong>${esc(point.label)}</strong><br>Published failure rate: ${point.value}%"/>`;
     });
-    labels.forEach((label, i) => { if (i === 0 || i === labels.length - 1 || i % 4 === 0) s += svgText(x(i), height - 10, label, 'axis-label', 'middle'); });
+    labels.forEach((label, i) => { if (i === 0 || i === labels.length - 1 || (width<440 ? [6,12,18].includes(i) : i % 4 === 0)) s += svgText(x(i), height - 10, label, 'axis-label', 'middle'); });
     return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(options.aria || 'Demand line with published failure-rate band')}">${s}</svg>`;
   }
 
@@ -175,7 +155,7 @@
   }
 
   function renderTable(rows, columns) {
-    return `<div class="table-wrap"><table class="segment-table"><thead><tr>${columns.map((column) => `<th>${esc(column.label)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${columns.map((column) => `<td>${column.render ? column.render(row) : esc(row[column.key])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return `<div class="table-wrap"><table class="segment-table"><thead><tr>${columns.map((column) => `<th scope="col">${esc(column.label)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${columns.map((column) => `<td data-label="${esc(column.label)}">${column.render ? column.render(row) : esc(row[column.key])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
 
   function renderMetricCards(metrics) {
@@ -202,7 +182,7 @@
     const demandPoints = isIndexed ? UBER.hourlyBookings.map((value) => Math.round((value / UBER.peakHour.bookings) * 100)) : UBER.hourlyBookings;
     const demandOptions = { height: 320, valueLabel: isIndexed ? pct : fmt, yFormat: isIndexed ? pct : (value) => `${(value / 1000).toFixed(0)}K`, aria: isIndexed ? 'Indexed ride demand by hour of day' : 'Ride demand by hour of day' };
     if (isIndexed) { demandOptions.min = 0; demandOptions.max = 100; }
-    const hourlyCard = $('#hourlyChart'); if (hourlyCard) hourlyCard.innerHTML = lineChart(demandPoints, hourLabels, demandOptions);
+    const hourlyCard = $('#hourlyChart'); if (hourlyCard) hourlyCard.innerHTML = lineChart(demandPoints, hourLabels, {...demandOptions,width:hourlyCard.clientWidth});
     setText('#uberModeSummary', isIndexed ? 'Indexed demand makes the shape easier to compare with the published failure band.' : 'Absolute bookings keep the operating-volume question visible.');
     $$('[data-uber-mode]').forEach((button) => { const active = button.dataset.uberMode === uberMode; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
     const dual = $('#failureChart'); if (dual) {
@@ -282,5 +262,11 @@
   } else {
     $$('[data-uber-mode]').forEach((button) => button.addEventListener('click', () => { uberMode = button.dataset.uberMode; flashDashboard(); renderUber(); }));
     renderUber();
+    let prev = 0;
+    const observer = new ResizeObserver(entries=>{
+      const width = entries[0].contentRect.width;
+      if(width && width!==prev){prev=width; renderUber()}
+    })
+    observer.observe($('#hourlyChart'))
   }
 })();

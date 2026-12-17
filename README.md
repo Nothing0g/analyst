@@ -1,43 +1,18 @@
-# Shubham Kumar — Data, Software & AI Portfolio
+# Shubham Kumar · Portfolio
 
-**Live site:** https://nothing0g.github.io/analyst/
+[Open the portfolio](https://nothing0g.github.io/analyst/) · [Browse all nine projects](https://nothing0g.github.io/analyst/projects/)
 
-A personal portfolio showcasing projects across data analytics, data science, product thinking, software development, and applied AI. The visual direction uses a minimal monochrome interface and a numbered casefile motif; project reports describe the question, approach, evidence, and limitations.
+This repository serves a static site from the root of the main branch on GitHub Pages. All page assets use relative links so the site can run under the /analyst/ project path.
 
-## What's inside
+## Local preview
 
-- **Profile and experience:** education, internships, and relevant work.
-- **Featured projects:** four selected case studies on the homepage.
-- **Project archive:** nine case studies grouped across analytics, engineering AI, and product/design.
-- **Detailed reports:** source-linked explanations, charts, workflow and methodology notes where appropriate.
-- **Responsive interface:** light/dark themes, keyboard-accessible search, and reduced-motion/performance-lite behavior.
+Run `python -m http.server 8000` from the repository root, then open http://localhost:8000/. The checked-in HTML and vendor files work without a build.
 
-## Selected work
+## Updating the site
 
-- [Uber Ride Demand Analytics](https://nothing0g.github.io/analyst/projects/uber-ride-demand/)
-- [Interior Lead Funnel Leak Detector](https://nothing0g.github.io/analyst/projects/interior-lead-funnel/)
-- [Turbine Maintenance Intelligence Copilot](https://nothing0g.github.io/analyst/projects/turbine-maintenance-copilot/)
-- [TrueStack — Student Services AI Assistant](https://nothing0g.github.io/analyst/projects/truestack-ai-assistant/)
+- Edit the project list in `projects/index.html`. Its order determines the Previous and Next links and the project picker.
+- Run `npm ci` and `npm run build` to refresh the local GSAP files and regenerate the dock. Commit the generated pages together with any source changes.
+- Check the hero, search, navigation and report controls at mobile and desktop widths in both themes. Keep the reduced-motion path usable.
 
-[Browse all projects](https://nothing0g.github.io/analyst/projects/)
+The site uses vanilla JavaScript with GSAP, Lenis, Three.js and Vanta Fog. The font and library notices are included in the assets and vendor directories. The React integration is a development option and is not loaded by the website.
 
-## Built with
-
-- HTML, CSS, and vanilla JavaScript
-- Geist and Geist Mono typography
-- Dependency-free SVG/CSS visuals and Canvas background effects
-- Static GitHub Pages deployment
-
-## Run locally
-
-Because the site is static, no build step is required. From the repository root, run:
-
-```bash
-python -m http.server 8000
-```
-
-Then open http://localhost:8000/ in a browser. Opening the HTML file directly can behave differently for browser APIs and relative paths, so a local HTTP server is preferred.
-
-## Project notes
-
-Portfolio projects labelled **Synthetic**, **Prototype**, or **Baseline** are examples or analyses with their documented limitations; they should not be interpreted as production deployments or as evidence beyond the stated evaluation.

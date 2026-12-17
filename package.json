@@ -1,0 +1,12 @@
+{
+  "name": "shubham-kumar-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node sync-gsap.cjs && node build-dock.cjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1"
+  }
+}

@@ -18,37 +18,8 @@
   function render(metricKey) {
     if (!chart || !metrics[metricKey]) return;
     const metric = metrics[metricKey];
-    const width = 760;
-    const height = 320;
-    const left = 154;
-    const right = 88;
-    const top = 28;
-    const bottom = 38;
-    const plotWidth = width - left - right;
-    const plotHeight = height - top - bottom;
-    const rowHeight = plotHeight / scorecard.length;
-    let svg = `<title>${metric.label} by acquisition source</title><desc>All four sources have 48 leads in this fictional sample.</desc>`;
-
-    [0, 25, 50, 75, 100].forEach((tick) => {
-      const x = left + (tick / 100) * plotWidth;
-      svg += `<line x1="${x}" x2="${x}" y1="${top}" y2="${height - bottom}" class="grid-line"/>`;
-      svg += `<text x="${x}" y="${height - 10}" class="axis-label" text-anchor="middle">${tick}%</text>`;
-    });
-
-    const values = scorecard.map((row) => row[metricKey]);
-    const maxRate = Math.max(...values);
-    const minRate = Math.min(...values);
-    scorecard.forEach((row, index) => {
-      const value = row[metricKey];
-      const centerY = top + rowHeight * (index + 0.5);
-      const barWidth = (value / 100) * plotWidth;
-      const tone = value === maxRate ? 'green' : value === minRate ? 'coral' : '';
-      svg += `<text x="${left - 12}" y="${centerY + 4}" class="axis-label" text-anchor="end">${row.source}</text>`;
-      svg += `<rect x="${left}" y="${centerY - 12}" width="${barWidth}" height="24" rx="3" class="bar ${tone}" role="img" aria-label="${row.source}: ${value.toFixed(1)} percent"><title>${row.source}: ${value.toFixed(1)}%</title></rect>`;
-      svg += `<text x="${left + barWidth + 8}" y="${centerY + 4}" class="bar-label">${value.toFixed(1)}%</text>`;
-    });
-
-    chart.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${metric.label} by source">${svg}</svg>`;
+    const values=scorecard.map(r=>r[metricKey])
+    chart.innerHTML=responsiveBars(scorecard.map(r=>({label:r.source,value:r[metricKey],tone:r[metricKey]===Math.max(...values)?'green':r[metricKey]===Math.min(...values)?'coral':''})),{max:100,aria:metric.label,valueLabel:v=>v.toFixed(1)+'%',xFormat:v=>v+'%'})
     if (summary) summary.textContent = metric.summary;
     buttons.forEach((button) => {
       const active = button.dataset.funnelMetric === metricKey;
