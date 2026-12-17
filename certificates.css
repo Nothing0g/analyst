@@ -1,0 +1,23 @@
+.cert-hint,.cert-fold{display:block;color:var(--hover);font-size:13px;font-weight:500;margin-top:8px}
+.cert-peek{position:fixed;z-index:20;pointer-events:none;width:204px;max-height:270px;object-fit:contain;padding:6px;background:white;border-radius:9px;box-shadow:0 12px 45px #10152430;opacity:0;transform:translateY(-46%) scale(.93) rotate(-3deg);transition:opacity .18s,transform .27s}
+.cert-peek.seen{opacity:1;transform:translateY(-50%) rotate(-2deg)}
+.cert-large{width:100%;margin:20px 0;position:relative;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:20px 12px 62px;overflow:hidden}
+.cert-large img{width:100%;height:clamp(225px,47svh,460px);object-fit:contain;filter:drop-shadow(0 4px 8px #12152115);transition:transform .32s}
+.cert-large:hover img{transform:scale(1.02)}
+.cert-large span{position:absolute;bottom:13px;background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:30px;font:500 14px Inter,sans-serif}
+#cert-reader{margin:auto;width:min(1060px,95vw);height:92dvh;max-height:96dvh;max-width:98vw;overflow:hidden;box-shadow:0 20px 90px #0004}
+#cert-reader[open]{display:flex;flex-direction:column}
+#cert-reader::backdrop{background:#0c102067;backdrop-filter:blur(10px)}
+#cert-reader header,#cert-reader header div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#cert-reader header{padding:10px 16px;position:static;flex-wrap:wrap;border-bottom:1px solid var(--line);font-size:15px}
+#cert-reader button{font-size:22px;border-radius:20px}
+#cert-reader button:hover{background:var(--soft)}
+#cert-reader button:disabled{opacity:.35}
+#cert-reader button:nth-child(2){font-size:14px;width:50px}
+#cert-reader a{font-size:14px;padding:10px 14px;border-radius:28px;background:var(--ink);color:var(--paper);margin:0 6px}
+#cert-reader section{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--soft);padding:12px;display:flex;position:relative}
+#cert-reader canvas{flex:none;max-width:none;max-height:none;margin:auto;box-shadow:0 4px 22px #0002}
+#cert-reader p{margin:auto;text-align:center;font-size:14px}
+#cert-reader [hidden]{display:none}
+@media(max-width:650px){#cert-reader header{padding:9px 6px;justify-content:center}#cert-reader strong{text-align:center;width:100%;font-size:14px}#cert-reader header div{gap:0}#cert-reader a{padding:9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.cert-peek,.cert-large img{transition:none}}
