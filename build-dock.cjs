@@ -43,7 +43,7 @@ for(const file of ['index.html','privacy.html',archive,...files]){
  '<!-- Portfolio navigation -->',
  '<div class="travel" data-context="'+(home?'home':report?'report':file===archive?'archive':'privacy')+'" role="navigation" aria-label="Portfolio navigation">',
  '<div class="travel-bar">',
- '<a class="travel-link" aria-label="Home" href="'+link('index.html')+'"'+active(file==='index.html')+'>'+house+'<span class="travel-tip" aria-hidden="true">Home</span></a>',
+ '<a class="travel-link" aria-label="Home" href="'+(home?'#top':'/')+'"'+active(file==='index.html')+'>'+house+'<span class="travel-tip" aria-hidden="true">Home</span></a>',
  !report ? section('work','Work') : '',
  '<a class="travel-link" aria-label="All projects" href="'+link(archive)+'"'+active(file===archive)+'>'+grid+'<span class="travel-tip" aria-hidden="true">All projects</span></a>',
  arrow(-1),
