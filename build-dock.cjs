@@ -5,8 +5,9 @@ const path = require('node:path')
 const base = fs.existsSync('dist/index.html') ? 'dist' : '.'
 const read = file => fs.readFileSync(path.join(base,file),'utf8')
 const archive = 'projects/index.html'
-const files = [...read(archive).matchAll(/<a class="entry"[^>]*?href="([^"]+)"/g)]
+const routes = [...read(archive).matchAll(/<a class="entry"[^>]*?href="([^"]+)"/g)]
   .map(m => path.posix.normalize('projects/'+m[1]))
+const files = routes.map(route => route.endsWith('/') ? route+'index.html' : route)
 if (!files.length || new Set(files).size !== files.length) throw Error('Invalid project index')
 const names = files.map(file=>read(file).match(/<h1[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]+>/g,''))
 const icon = d => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
@@ -33,9 +34,9 @@ for(const file of ['index.html','privacy.html',archive,...files]){
    if(here<0) return ''
    const i=(here+delta+total)%total, back=delta<0
    const label=(back?'Previous':'Next')+' project'
-   return '<a class="travel-arrow" rel="'+(back?'prev':'next')+'" href="'+link(files[i])+'" aria-label="'+label+' — '+names[i]+'">'+(back?prev:next)+'<span aria-hidden="true" class="travel-tip">'+names[i]+'</span></a>'
+   return '<a class="travel-arrow" rel="'+(back?'prev':'next')+'" href="'+link(routes[i])+'" aria-label="'+label+' — '+names[i]+'">'+(back?prev:next)+'<span aria-hidden="true" class="travel-tip">'+names[i]+'</span></a>'
  }
- const options=files.map((f,i)=>'<a href="'+link(f)+'"'+active(here===i)+'><span>'+num(i)+'</span>'+names[i]+(here===i?check:'')+'</a>').join('\n')
+ const options=routes.map((route,i)=>'<a href="'+link(route)+'"'+active(here===i)+'><span>'+num(i)+'</span>'+names[i]+(here===i?check:'')+'</a>').join('\n')
  const home=file==='index.html', report=here>=0
  const section=(id,label)=>'<a class="travel-link" aria-label="'+label+'" href="'+(home||id==='contact'?'':link('index.html'))+'#'+id+'">'+glyphs[id]+'<span class="travel-tip" aria-hidden="true">'+label+'</span></a>'
  const markup = [
