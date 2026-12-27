@@ -46,7 +46,7 @@ window.addEventListener('resize',()=>{clearTimeout(timer);if(viewer.open)timer=s
 async function show(title,pdf){
  const id=++seq
  name.textContent=title
- canvas.setAttribute('aria-label',title+' internship certificate')
+ canvas.setAttribute('aria-label',title+' certificate')
  link.href=pdf
  canvas.hidden=true;zoom=1;fit.textContent='Fit';minus.disabled=plus.disabled=true
  status.hidden=false;status.textContent='Loading certificate…'
@@ -67,12 +67,12 @@ function hide(){small.classList.remove('seen')}
 window.addEventListener('scroll',hide,{passive:true})
 for(const detail of root.querySelectorAll('details')){
  const summary=detail.querySelector('summary'),title=summary.querySelector('strong').textContent
- const key=title.startsWith('NTPC')?'ntpc':title.startsWith('DRDO')?'drdo':title.startsWith('Engineers India')?'eil':''
+ const key=title.toLowerCase().startsWith('cracknontech')?'cracknontech':title.startsWith('NTPC')?'ntpc':title.startsWith('DRDO')?'drdo':title.startsWith('Engineers India')?'eil':''
  if(!key)continue
  const file='assets/certificates/'+key,pdf=file+'-certificate.pdf',src=file+'-preview.jpg'
  const preview=document.createElement('button')
  preview.className='cert-large'
- preview.innerHTML=`<img loading="lazy" src="${src}" alt="${title} internship certificate"><span>View PDF ↗</span>`
+ preview.innerHTML=`<img loading="lazy" src="${src}" alt="${title} ${key==='cracknontech'?'Analyst Fellowship':'internship'} certificate"><span>View PDF ↗</span>`
  summary.after(preview)
  const hint=document.createElement('small')
  hint.className='cert-hint'
@@ -97,7 +97,7 @@ for(const detail of root.querySelectorAll('details')){
  preview.onclick=()=>show(title,pdf)
  let folding=false
  const fold=document.createElement('button')
- fold.className='cert-fold';fold.textContent='Collapse internship'
+ fold.className='cert-fold';fold.textContent=key==='cracknontech'?'Collapse fellowship':'Collapse internship'
  fold.onclick=()=>{summary.focus();folding=true;summary.click();folding=false}
  detail.append(fold)
 }

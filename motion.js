@@ -172,7 +172,7 @@
       const img=link.nextElementSibling.querySelector('img').cloneNode()
       img.loading='eager'
       img.style.cssText='display:block;width:100%;height:auto'
-      const wide=img.src.includes('drdo-')
+      const wide=/\/(drdo|cracknontech)-preview[.]jpg/.test(img.src)
       face.style.cssText+=';background:#fff;padding:5px;border-radius:10px;width:min(208px,37vw,39vh);aspect-ratio:'+(wide?'570/415':'570/802')
       face.append(img)
      }else{
