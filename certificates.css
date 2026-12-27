@@ -21,3 +21,12 @@
 #cert-reader [hidden]{display:none}
 @media(max-width:650px){#cert-reader header{padding:9px 6px;justify-content:center}#cert-reader strong{text-align:center;width:100%;font-size:14px}#cert-reader header div{gap:0}#cert-reader a{padding:9px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.cert-peek,.cert-large img{transition:none}}
+#experience summary .distinction{
+ display:inline-block;vertical-align:middle;white-space:nowrap;
+ margin:-.15em .15em 0 .3em;padding:.18em .65em;
+ border-radius:999px;font-size:.75rem;font-weight:550;letter-spacing:0;line-height:1.4;
+ color:#00644c;background:rgba(0,104,78,.085);
+}
+:root[data-theme=dark] #experience summary .distinction{
+ color:#a6dfc2;background:rgba(128,220,173,.12);
+}
